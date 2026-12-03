@@ -1,0 +1,53 @@
+name: Portfolio checks
+on:
+  push:
+    branches: [portfolio-redesign]
+  pull_request:
+    branches: [master]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add disposable maintenance fixtures
+        run: python3 scripts/fixtures.py add
+      - name: Build fixture site with GitHub Pages
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Check project creation and optional assets
+        run: python3 scripts/check_site.py --fixture
+      - name: Remove fixtures and fixture output
+        if: always()
+        run: |
+          python3 scripts/fixtures.py remove
+          rm -rf _site
+      - name: Build clean portfolio with GitHub Pages
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Check final pages and links
+        run: python3 scripts/check_site.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test tools
+        run: |
+          npm install --no-save --package-lock=false playwright @axe-core/playwright
+          npx playwright install --with-deps chromium
+      - name: Browser checks and screenshots
+        run: |
+          python3 -m http.server 4000 --directory _site > /tmp/portfolio-server.log 2>&1 &
+          node scripts/browser-check.cjs
+      - name: Save review screenshots and rendered website
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-review
+          path: |
+            screenshots/
+            _site/
