@@ -31,4 +31,4 @@ The team began with seven members, with membership decreasing during development
 ## Development and testing
 The project progressed from design and prototyping to fabrication, mechanical integration, and final NASA Neutral Buoyancy Laboratory testing. This work provided experience carrying hardware through external design feedback and safety documentation into an operational test environment.
 
-Testing should not be interpreted as confirmation that every functional objective was achieved or as flight qualification. This was university team participation in a NASA challenge, not NASA employment or an internship.
+This was a university hardware-development project. The test campaign did not establish flight qualification or confirm achievement of every functional objective.

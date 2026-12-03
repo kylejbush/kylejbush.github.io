@@ -55,3 +55,6 @@ else:
         project=(root/'projects'/slug/'index.html').read_text()
         assert 'missing.png' not in project and 'missing.pdf' not in project
 print('PASS: routes, internal assets, ordering, semantic structure and optional-content checks')
+
+uz = root/'projects/2003-uz413/index.html'
+if uz.exists(): assert '<table>' in uz.read_text(), 'Mission parameters must render as an HTML table'

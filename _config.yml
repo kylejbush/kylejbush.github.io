@@ -38,3 +38,5 @@ exclude:
   - assets/css/main.scss
   - assets/css/custom.scss
   - assets/js
+kramdown:
+  input: GFM

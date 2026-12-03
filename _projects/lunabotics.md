@@ -21,5 +21,3 @@ I assisted with mechanical design of the regolith-handling scoop mechanism, incl
 
 ## Scope and collaboration
 My primary focus during this period was Micro-g NExT, so my mechanical design contribution to Lunabotics was comparatively limited. This project reflects participation in a larger engineering team and support for its design and organizational work.
-
-I did not lead the overall team or personally attend the Kennedy Space Center competition.

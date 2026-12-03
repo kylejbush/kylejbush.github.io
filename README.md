@@ -7,7 +7,7 @@ A lightweight Jekyll portfolio. Routine edits use Markdown or the personal-infor
 ## Review this redesign before publishing
 The redesign is on `portfolio-redesign`. The live publishing source is `master`, repository root (confirmed from the Pages build logs). Do not change the Pages source to the redesign branch.
 
-The original site is preserved in Git history at commit `d9b6695047e49491b9491e9aba5e37f59f634752` and remains on master until this pull request is approved and merged. Existing theme files remain in the repository but are not used by the new layouts. Theme documentation and demos are excluded from the new build.
+The original site is preserved in Git history at commit `d9b6695047e49491b9491e9aba5e37f59f634752` and remains on master until this pull request is approved and merged. Existing theme files remain in the repository but are not used by the new layouts. Obsolete upstream-theme Actions workflows are removed. Theme documentation and demos are excluded from the new build.
 
 1. Open the pull request and review **Files changed**.
 2. Open **Checks** and the **Portfolio checks** workflow. A green check means the automated checks passed, not that a human has visually approved the design.

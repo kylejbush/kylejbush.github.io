@@ -27,5 +27,3 @@ I collaborated with a graduate researcher to design and conduct experimental mat
 
 ## Engineering experience
 This work connected formulation and processing choices with sample preparation, thermal characterization, and mechanical testing. It provided practical experience with experimental workflows and multiple additive manufacturing processes.
-
-No quantitative performance improvement or publication contribution is claimed here. This page describes my research objectives, methods, and hands-on responsibilities.
