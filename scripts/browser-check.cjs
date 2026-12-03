@@ -7,7 +7,8 @@ const fs=require('fs');
  const pages=['/','/portfolio/',...slugs.map(x=>'/projects/'+x+'/')];
  fs.mkdirSync('screenshots',{recursive:true});
  for(const width of [1440,768,390]){
-  const page=await browser.newPage({viewport:{width,height:1000}});
+  const context=await browser.newContext({viewport:{width,height:1000}});
+  const page=await context.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   page.on('response',r=>{if(r.status()>=400)errors.push(r.url()+': '+r.status())});
   for(const route of pages){
@@ -27,7 +28,7 @@ const fs=require('fs');
   for(let i=0;i<slugs.length;i++){await cards.nth(i).click();await page.getByRole('link',{name:'Return to Project Portfolio'}).click()}
   await page.getByRole('link',{name:'Home',exact:true}).click();
   if(errors.length)throw Error(errors.join('\n'));
-  await page.close();
+  await context.close();
  }
  await browser.close();
  console.log('PASS: browser navigation, all project cards, desktop/tablet/mobile overflow, and WCAG automated audits');
