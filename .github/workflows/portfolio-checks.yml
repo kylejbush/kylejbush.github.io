@@ -24,7 +24,7 @@ jobs:
         if: always()
         run: |
           python3 scripts/fixtures.py remove
-          rm -rf _site
+          sudo rm -rf -- "$GITHUB_WORKSPACE/_site"
       - name: Build clean portfolio with GitHub Pages
         uses: actions/jekyll-build-pages@v1
         with:

@@ -4,7 +4,7 @@ from urllib.parse import urlparse, unquote
 import sys, re
 root = Path('_site')
 fixture = '--fixture' in sys.argv
-sources = sorted(Path('_projects').glob('*.md'), key=lambda p: int(re.search(r'^order: (\\d+)', p.read_text(), re.M).group(1)))
+sources = sorted(Path('_projects').glob('*.md'), key=lambda p: int(re.search(r'^order: ([0-9]+)', p.read_text(), re.M).group(1)))
 slugs = [p.stem for p in sources]
 class Page(HTMLParser):
     def __init__(self):
