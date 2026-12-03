@@ -1,0 +1,15 @@
+---
+layout: engineering
+---
+{% assign cover_file = site.static_files | where: 'path', page.cover | first %}
+<article>
+<header class="project-heading"><div class="wrap"><a class="back-link" href="{{ '/portfolio/' | relative_url }}">All projects</a><p class="eyebrow">{{ page.disciplines | join: ' · ' | escape }}</p><h1>{{ page.title | escape }}</h1><p class="lead">{{ page.description | escape }}</p><dl class="project-facts"><div><dt>My role</dt><dd>{{ page.role | escape }}</dd></div><div><dt>Period</dt><dd>{{ page.period | escape }}</dd></div><div><dt>Status</dt><dd>{{ page.status | escape }}</dd></div><div><dt>Organization</dt><dd>{{ page.organization | escape }}</dd></div></dl></div></header>
+<div class="wrap project-body">
+{% if cover_file %}<figure class="project-cover"><a href="{{ page.cover | relative_url }}"><img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | default: page.title | escape }}"></a>{% if page.cover_caption %}<figcaption>{{ page.cover_caption | escape }}</figcaption>{% endif %}</figure>{% endif %}
+<div class="prose">{{ content }}</div>
+{% if page.tools.size > 0 %}<section class="project-section"><h2>Tools & technologies</h2><ul class="skills">{% for tool in page.tools %}<li>{{ tool | escape }}</li>{% endfor %}</ul></section>{% endif %}
+{% assign gallery_count = 0 %}{% for item in page.gallery %}{% assign asset = site.static_files | where: 'path', item.path | first %}{% if asset %}{% assign gallery_count = gallery_count | plus: 1 %}{% endif %}{% endfor %}
+{% if gallery_count > 0 %}<section class="project-section"><h2>Images & engineering figures</h2><p class="muted">Select an image to view it at full size.</p><div class="gallery">{% for item in page.gallery %}{% assign asset = site.static_files | where: 'path', item.path | first %}{% if asset %}<figure><a href="{{ item.path | relative_url }}" aria-label="View full-size image: {{ item.alt | escape }}"><img src="{{ item.path | relative_url }}" alt="{{ item.alt | escape }}" loading="lazy"></a>{% if item.caption %}<figcaption>{{ item.caption | escape }}</figcaption>{% endif %}</figure>{% endif %}{% endfor %}</div></section>{% endif %}
+{% assign document_count = 0 %}{% for doc in page.documents %}{% assign asset = site.static_files | where: 'path', doc.path | first %}{% if asset %}{% assign document_count = document_count | plus: 1 %}{% endif %}{% endfor %}
+{% if document_count > 0 %}<section class="project-section"><h2>Reports & supporting documents</h2><ul class="documents">{% for doc in page.documents %}{% assign asset = site.static_files | where: 'path', doc.path | first %}{% if asset %}<li><strong>{{ doc.title | escape }}</strong><div><a href="{{ doc.path | relative_url }}">View <span class="sr-only">{{ doc.title | escape }}</span></a><a href="{{ doc.path | relative_url }}" download>Download <span class="sr-only">{{ doc.title | escape }}</span></a></div></li>{% endif %}{% endfor %}</ul></section>{% endif %}
+<p class="return"><a href="{{ '/portfolio/' | relative_url }}">Return to Project Portfolio</a></p></div></article>

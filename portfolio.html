@@ -1,0 +1,10 @@
+---
+layout: engineering
+title: Project Portfolio
+permalink: /portfolio/
+description: Engineering projects in mission design, mechanical development, additive manufacturing, and robotics.
+---
+<section class="wrap page-heading"><p class="eyebrow">Selected engineering work</p><h1>Project Portfolio</h1><p class="lead">Spacecraft mission analysis, hardware development, and experimental research. Explore the objectives, methods, and my contribution to each project.</p></section>
+<section class="wrap project-grid" aria-label="Engineering projects">
+{% assign projects = site.projects | sort: 'order' %}{% for project in projects %}{% include engineering-card.html project=project %}{% endfor %}
+</section>

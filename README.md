@@ -1,289 +1,147 @@
-# [Minimal Mistakes Jekyll theme](https://mmistakes.github.io/minimal-mistakes/)
+# Kyle J. Bush — Engineering Portfolio
+
+Public website: https://kylejbush.github.io
+
+A lightweight Jekyll portfolio. Routine edits use Markdown or the personal-information file; no HTML, CSS, JavaScript, or command line is needed.
+
+## Review this redesign before publishing
+The redesign is on `portfolio-redesign`. The live publishing source is `master`, repository root (confirmed from the Pages build logs). Do not change the Pages source to the redesign branch.
+
+The original site is preserved in Git history at commit `d9b6695047e49491b9491e9aba5e37f59f634752` and remains on master until this pull request is approved and merged. Existing theme files remain in the repository but are not used by the new layouts. Obsolete upstream-theme Actions workflows are removed. Theme documentation and demos are excluded from the new build.
+
+1. Open the pull request and review **Files changed**.
+2. Open **Checks** and the **Portfolio checks** workflow. A green check means the automated checks passed, not that a human has visually approved the design.
+3. Open the corresponding run under **Actions**. Download **portfolio-review** from the Artifacts section. Unzip it and open the PNG screenshots in `screenshots/` to review every page at desktop and mobile sizes. The artifact also includes the rendered `_site/` folder.
+4. GitHub does not automatically host a live preview of a branch with this setup. GitHub's Markdown preview displays project prose, not the complete website.
+5. Approve and merge the pull request only when satisfied. This updates master and triggers the existing GitHub Pages deployment.
+6. Check **Actions → pages build and deployment**. Once successful, visit the public URL and refresh.
+
+The check workflow does not deploy and has read-only repository permissions. If checks do not start, check whether Actions is disabled for the fork under the repository's Actions tab. Do not merge an untested redesign.
+
+## Files you normally edit
+
+| Task | File or folder |
+| --- | --- |
+| Name, email, biography, education, graduation, experience, skills, LinkedIn | `_data/profile.yml` |
+| Project text and metadata | `_projects/*.md` |
+| New project template | `templates/project.md` (not published) |
+| Headshot | `assets/images/headshot.jpg` |
+| Resume | `assets/documents/resume.pdf` |
+| Project images | `assets/images/project-name/` |
+| Reports | `assets/documents/project-name/` |
+
+Use filenames with lowercase letters and hyphens. Paths and capitalization must match exactly. Upload public-facing materials only: everything committed to this public repository can be read even if a layout hides its link.
+
+## Make an ordinary change in GitHub
+1. Open this repository and select the branch you intend to edit using the branch selector.
+2. Open the file and select the pencil (**Edit this file**).
+3. Edit the text. Keep YAML indentation and the opening/closing `---` lines intact.
+4. Select **Commit changes**. Prefer **Create a new branch for this commit and start a pull request**.
+5. Write a short explanation and create the pull request.
+6. Review the checks and screenshots, then merge when ready. Changes on master publish automatically.
+
+During initial review, make changes on the existing redesign branch so they appear in the same pull request.
 
-[![LICENSE](https://img.shields.io/badge/license-MIT-lightgrey.svg)](https://raw.githubusercontent.com/mmistakes/minimal-mistakes/master/LICENSE)
-[![Jekyll](https://img.shields.io/badge/jekyll-%3E%3D%203.7-blue.svg)](https://jekyllrb.com/)
+## Add a project
+1. Open `templates/project.md`, choose **Code** or **Raw**, and copy its entire contents.
+2. Open `_projects` and select **Add file → Create new file**.
+3. Name it, for example, `propulsion-test.md`. The filename produces `/projects/propulsion-test/`.
+4. Paste the template, then replace every example field and the body text.
+5. Give `order` a number. Lower numbers appear first; use 10, 20, 30 to leave room between projects.
+6. Commit through a review branch. The project page and portfolio card appear automatically.
+7. Upload relevant assets and add their paths as shown below.
 
-Minimal Mistakes is a flexible two-column Jekyll theme, perfect for building personal sites, blogs, and portfolios. As the name implies, styling is purposely minimalistic to be enhanced and customized by you :smile:.
+Keep stable filenames after publishing because changing one changes its URL. Remove headings you do not need. The template is excluded from the website, so it never appears as a project.
 
-:sparkles: See what's new in the [CHANGELOG](CHANGELOG.md).
+## Edit project content and status
+Open its file under `_projects`. The block between `---` lines controls the card and page metadata. The Markdown below it is the technical content.
 
-**Note:** The theme uses the [jekyll-include-cache](https://github.com/benbalter/jekyll-include-cache) plugin which will need to be installed in your `Gemfile` and must be retained in the `plugins` array of `_config.yml`. Otherwise you'll encounter `Unknown tag 'include_cached'` errors at build.
+```yaml
+title: "Propulsion Test Fixture"
+description: "Design and evaluation of a test fixture."
+period: "Spring 2027"
+status: "Ongoing"
+role: "Your actual role"
+organization: "Your organization"
+order: 60
+disciplines: ["Propulsion", "Testing"]
+tools: ["MATLAB", "Fusion 360"]
+```
 
-[![Minimal Mistakes live preview][2]][1]
+Use `## Heading` for sections, `- Text` for bullets, and `**text**` for emphasis. Distinguish requirements, modeled predictions, measured results, and team contributions.
 
-[1]: https://mmistakes.github.io/minimal-mistakes/
-[2]: screenshot.png (live preview)
+## Upload images and add a cover
+1. Open `assets/images`. For a project subfolder, use **Add file → Create new file** and name it `hercules/.gitkeep`, then commit. Open the new folder.
+2. Select **Add file → Upload files**, drag in the images, and commit.
+3. In the project's Markdown metadata, set:
 
-![layout examples](screenshot-layouts.png)
+```yaml
+cover: "/assets/images/hercules/trajectory.png"
+cover_alt: "Describe the actual trajectory figure, including its important visual content."
+cover_caption: "Describe the model, reference frame, and relevant limitations."
+```
 
-## Notable features
+Use the real content of the image for alternative text. Covers use a cropped presentation on cards and an uncropped view on the project page. Upload web-sized images where practical; preserve adequate resolution for technical labels.
 
-- Bundled as a "theme gem" for easier installation/upgrading.
-- Compatible with GitHub Pages.
-- Support for Jekyll's built-in Sass/SCSS preprocessor.
-- Nine different skins (color variations).
-- Several responsive layout options (single, archive index, search, splash, and paginated home page).
-- Optimized for search engines with support for [Twitter Cards](https://dev.twitter.com/cards/overview) and [Open Graph](http://ogp.me/) data.
-- Optional [header images](https://mmistakes.github.io/minimal-mistakes/docs/layouts/#headers), [custom sidebars](https://mmistakes.github.io/minimal-mistakes/docs/layouts/#sidebars), [table of contents](https://mmistakes.github.io/minimal-mistakes/docs/helpers/#table-of-contents), [galleries](https://mmistakes.github.io/minimal-mistakes/docs/helpers/#gallery), related posts, [breadcrumb links](https://mmistakes.github.io/minimal-mistakes/docs/configuration/#breadcrumb-navigation-beta), [navigation lists](https://mmistakes.github.io/minimal-mistakes/docs/helpers/#navigation-list), and more.
-- Commenting support (powered by [Disqus](https://disqus.com/), [Facebook](https://developers.facebook.com/docs/plugins/comments), Google+, [Discourse](https://www.discourse.org/), static-based via [Staticman](https://staticman.net/), [utterances](https://utteranc.es/), and [giscus](https://giscus.app/)).
-- [Google Analytics](https://www.google.com/analytics/) support.
-- UI localized text in English (default), Arabic (عربي), Brazilian Portuguese (Português brasileiro), Bulgarian, Catalan, Chinese, Czech, Danish, Dutch, Finnish, French (Français), German (Deutsch), Greek, Hebrew, Hindi (हिंदी), Hungarian, Indonesian, Irish (Gaeilge), Italian (Italiano), Japanese, Kiswahili, Korean, Malayalam, Myanmar (Burmese), Nepali (Nepalese), Norwegian (Norsk), Persian (فارسی), Polish, Punjabi (ਪੰਜਾਬੀ), Romanian, Russian, Slovak, Spanish (Español), Swedish, Thai, Turkish (Türkçe), Ukrainian (Українська) and Vietnamese.
+## Add multiple figures or photographs
+Replace `gallery: []` with this structure, adjusting the actual filenames and descriptions:
 
-## Skins (color variations)
+```yaml
+gallery:
+  - path: "/assets/images/hercules/trajectory.png"
+    alt: "Describe the actual trajectory plot."
+    caption: "Explain what is shown and the model assumptions."
+  - path: "/assets/images/hercules/arrival.png"
+    alt: "Describe the actual arrival plot."
+    caption: "Explain the arrival geometry."
+```
 
-This theme comes in nine different skins (in addition to the default one).
+Use two spaces before each hyphen and four before the related fields. Each image opens at its original size when selected. Captions and alternative text are editable without changing layouts. Gallery entries with nonexistent paths are hidden.
 
-| `air` | `contrast` | `dark` |
-| --- | --- | --- |
-| [![air skin](https://mmistakes.github.io/minimal-mistakes/assets/images/air-skin-archive.png)](https://mmistakes.github.io/minimal-mistakes/assets/images/air-skin-archive-large.png) | [![contrast skin](https://mmistakes.github.io/minimal-mistakes/assets/images/contrast-skin-archive.png)](https://mmistakes.github.io/minimal-mistakes/assets/images/contrast-skin-archive-large.png) | [![dark skin](https://mmistakes.github.io/minimal-mistakes/assets/images/dark-skin-archive.png)](https://mmistakes.github.io/minimal-mistakes/assets/images/dark-skin-archive-large.png) |
+## Upload reports and supporting documents
+Create a folder under `assets/documents` using the same browser steps. Upload an approved public PDF, then replace `documents: []`:
 
-| `dirt` | `mint` | `sunrise` |
-| --- | --- | --- |
-| [![dirt skin](https://mmistakes.github.io/minimal-mistakes/assets/images/dirt-skin-archive.png)](https://mmistakes.github.io/minimal-mistakes/assets/images/dirt-skin-archive-large.png) | [![mint skin](https://mmistakes.github.io/minimal-mistakes/assets/images/mint-skin-archive.png)](https://mmistakes.github.io/minimal-mistakes/assets/images/mint-skin-archive-large.png) | [![sunrise skin](https://mmistakes.github.io/minimal-mistakes/assets/images/sunrise-skin-archive.png)](https://mmistakes.github.io/minimal-mistakes/assets/images/sunrise-skin-archive-large.png) |
+```yaml
+documents:
+  - title: "Mission Design Report (PDF)"
+    path: "/assets/documents/hercules/mission-report.pdf"
+  - title: "Trajectory Analysis Appendix (PDF)"
+    path: "/assets/documents/hercules/appendix.pdf"
+```
 
-| `aqua` | `neon` | `plum` |
-| --- | --- | --- |
-| [![aqua skin](https://mmistakes.github.io/minimal-mistakes/assets/images/aqua-skin-archive.png)](https://mmistakes.github.io/minimal-mistakes/assets/images/aqua-skin-archive-large.png) | [![neon skin](https://mmistakes.github.io/minimal-mistakes/assets/images/neon-skin-archive.png)](https://mmistakes.github.io/minimal-mistakes/assets/images/neon-skin-archive-large.png) | [![plum skin](https://mmistakes.github.io/minimal-mistakes/assets/images/plum-skin-archive.png)](https://mmistakes.github.io/minimal-mistakes/assets/images/plum-skin-archive-large.png) |
+The page shows **View** and **Download** links for each uploaded file. Browsers may open or download PDFs according to the visitor's settings. Change `title` to rename a document's displayed label. Documents are not embedded in an inaccessible iframe. A missing path produces no public link.
 
-## Demo pages
+## Replace or add your headshot
+Upload the approved image as `assets/images/headshot.jpg`. Once it exists, the home layout automatically replaces the neutral engineering-focus panel with the image. Upload another file with the same name to replace it. Use a real JPEG; renaming a PNG extension does not convert it. To use a different filename or format, edit `headshot` in `_data/profile.yml`.
 
-| Name                                        | Description                                           |
-| ------------------------------------------- | ----------------------------------------------------- |
-| [Post with Header Image][header-image-post] | A post with a large header image. |
-| [HTML Tags and Formatting Post][html-tags-post] | A variety of common markup showing how the theme styles them. |
-| [Syntax Highlighting Post][syntax-post] | Post displaying highlighted code. |
-| [Post with a Gallery][gallery-post] | A post showing several images wrapped in `<figure>` elements. |
-| [Sample Collection Page][sample-collection] | Single page from a collection. |
-| [Categories Archive][categories-archive] | Posts grouped by category. |
-| [Tags Archive][tags-archive] | Posts grouped by tag. |
+## Upload or replace the resume
+Upload a public resume as `assets/documents/resume.pdf`. The navigation, home-page resume button, and contact download link appear automatically after the build. Replace that same file to update it. Remove the file to hide the links. No resume or report has been supplied with this initial redesign.
 
-Additional sample posts are available under [posts archive][year-archive] on the demo site. Source files for these (and the entire demo site) can be found in [`/docs`](docs).
+## Personal information and LinkedIn
+Edit `_data/profile.yml`. The information is reused across pages. Update `graduation` after graduating, and revise `introduction` and `about` accordingly.
 
-[header-image-post]: https://mmistakes.github.io/minimal-mistakes/layout-header-image-text-readability/
-[gallery-post]: https://mmistakes.github.io/minimal-mistakes/post%20formats/post-gallery/
-[html-tags-post]: https://mmistakes.github.io/minimal-mistakes/markup/markup-html-tags-and-formatting/
-[syntax-post]: https://mmistakes.github.io/minimal-mistakes/markup-syntax-highlighting/
-[sample-collection]: https://mmistakes.github.io/minimal-mistakes/recipes/chocolate-chip-cookies/
-[categories-archive]: https://mmistakes.github.io/minimal-mistakes/categories/
-[tags-archive]: https://mmistakes.github.io/minimal-mistakes/tags/
-[year-archive]: https://mmistakes.github.io/minimal-mistakes/year-archive/
+To add LinkedIn, change the empty value to your real URL:
+```yaml
+linkedin: "https://www.linkedin.com/in/YOUR-ACTUAL-PROFILE/"
+```
+Keep it `""` until you have a public profile. Email is set once in `email`. Experience and skills use lists; copy a complete existing item to add another. Text after `>-` can wrap across indented lines.
 
-## Installation
+## Reorder or remove a project
+Change its numeric `order` field to reorder it. To remove it, open the project file, use the file menu's **Delete file**, and commit through a pull request. Remove unneeded public assets separately. Deleting a public file does not erase its Git history.
 
-There are three ways to install: as a [gem-based theme](https://jekyllrb.com/docs/themes/#understanding-gem-based-themes), as a [remote theme](https://blog.github.com/2017-11-29-use-any-theme-with-github-pages/) (GitHub Pages compatible), or forking/directly copying all of the theme files into your project.
+## Recover a problematic change
+For a merged pull request, open that PR and select **Revert**. GitHub creates a new pull request restoring the previous content. Review and merge the revert. This preserves history.
 
-### Gem-based method
+For a small content mistake, open the file's **History**, inspect the earlier version, copy the correct content, and make a new edit. Do not force-push or reset history. If a build fails, inspect the failed Actions step; common causes are indentation, unclosed quotation marks, and incorrect filenames.
 
-With Gem-based themes, directories such as the `assets`, `_layouts`, `_includes`, and `_sass` are stored in the theme’s gem, hidden from your immediate view. Yet all of the necessary directories will be read and processed during Jekyll’s build process.
+## Automated quality checks
+The check workflow builds using GitHub's Jekyll Pages action. It checks local links, project ordering, missing optional assets, and all project routes. It temporarily adds a project, image, headshot, and PDF in the disposable runner, verifies their generated output, and removes them before the final build. These fixtures are never committed or deployed.
 
-This allows for easier installation and updating as you don't have to manage any of the theme files. To install:
+Browser checks use desktop, tablet, and mobile sizes to check overflow, navigation, cards, page errors, and accessibility. Screenshots are generated for review. Temporary fixtures are excluded from final screenshots.
 
-1. Add the following to your `Gemfile`:
+The code has no analytics, external fonts, client-side dependencies, or required JavaScript. The browser tools are for testing only.
 
-   ```ruby
-   gem "minimal-mistakes-jekyll"
-   ```
+## Implementation notes
+The active layouts are `_layouts/engineering.html` and `_layouts/engineering-project.html`. Styling is `assets/css/portfolio.css`; cards use `_includes/engineering-card.html`. Optional assets are checked against Jekyll's static-file inventory at build time. Uploading an image or PDF and rebuilding activates it without layout edits.
 
-2. Fetch and update bundled gems by running the following [Bundler](http://bundler.io/) command:
-
-   ```bash
-   bundle
-   ```
-
-3. Set the `theme` in your project's Jekyll `_config.yml` file:
-
-   ```yaml
-   theme: minimal-mistakes-jekyll
-   ```
-
-To update the theme run `bundle update`.
-
-### Remote theme method
-
-Remote themes are similar to Gem-based themes, but do not require `Gemfile` changes or whitelisting making them ideal for sites hosted with GitHub Pages.
-
-To install:
-
-1. Create/replace the contents of your `Gemfile` with the following:
-
-   ```ruby
-   source "https://rubygems.org"
-
-   gem "github-pages", group: :jekyll_plugins
-   gem "jekyll-include-cache", group: :jekyll_plugins
-   ```
-
-2. Add `jekyll-include-cache` to the `plugins` array of your `_config.yml`.
-
-3. Fetch and update bundled gems by running the following [Bundler](https://bundler.io/) command:
-
-   ```bash
-   bundle
-   ```
-
-4. Add `remote_theme: "mmistakes/minimal-mistakes@4.27.3"` to your `_config.yml` file. Remove any other `theme:` or `remote_theme:` entry.
-
-<!--
-  Dev note: The version number is currently hard-coded in these files:
-
-    - package.json
-    - README.md (this file)
-    - docs/_data/theme.yml
-    - docs/_pages/home.md (in Front Matter "excerpt")
-
-  `package.json` holds the authoritative version number, and the others can be updated with `bundle exec rake version`.
-
-  The following files should also be regenerated:
-
-    - _includes/copyright.html, _includes/copyright.js, _sass/minimal-mistakes/_copyright.scss
-      (Run `bundle exec rake clean` then `bundle exec rake copyright` - all three references `package.json`)
-    - assets/js/main.min.js (Run `bundle exec rake js`, references `_includes/copyright.js`)
-
-  *Tip*: The default Rake task will update all of the above files at once.
-
-  Additionally, the license year is hard-coded in these files and are NOT covered by a Rake task:
-
-    - README.md (this file, near the end)
-    - LICENSE
--->
-
-**Looking for an example?** Use the [Minimal Mistakes remote theme starter](https://github.com/mmistakes/mm-github-pages-starter/generate) for the quickest method of getting a GitHub Pages hosted site up and running. Generate a new repository from the starter, replace sample content with your own, and configure as needed.
-
-## Usage
-
-For detailed instructions on how to configure, customize, add/migrate content, and more read the [theme's documentation](https://mmistakes.github.io/minimal-mistakes/docs/quick-start-guide/).
-
-## Contributing
-
-Found a typo in the documentation or interested in [fixing a bug](https://github.com/mmistakes/minimal-mistakes/issues)? Then by all means [submit an issue](https://github.com/mmistakes/minimal-mistakes/issues/new) or [pull request](https://help.github.com/articles/using-pull-requests/). If this is your first pull request, it may be helpful to read up on the [GitHub Flow](https://guides.github.com/introduction/flow/) first.
-
-For help with using the theme or general Jekyll support questions, please use the [Jekyll Talk forums](https://talk.jekyllrb.com/).
-
-### Pull Requests
-
-When submitting a pull request:
-
-1. Clone the repo.
-2. Create a branch off of `master` and give it a meaningful name (e.g. `my-awesome-new-feature`).
-3. Open a pull request on GitHub and describe the feature or fix.
-
-Theme documentation and demo pages can be found in the [`/docs`](docs) if submitting improvements, typo corrections, etc.
-
-## Development
-
-To set up your environment to develop this theme, run `bundle install`.
-
-To test the theme, run `bundle exec rake preview` and open your browser at `http://localhost:4000/test/`. This starts a Jekyll server using content in the `test/` directory. As modifications are made to the theme and test site, it will regenerate and you should see the changes in the browser after a refresh.
-
-## Credits
-
-### Creator
-
-**Michael Rose**
-
-- <https://mademistakes.com>
-- <https://twitter.com/mmistakes>
-- <https://github.com/mmistakes>
-
-### Icons + Demo Images:
-
-- [The Noun Project](https://thenounproject.com) - Garrett Knoll, Arthur Shlain, and [tracy tam](https://thenounproject.com/tracytam)
-- [Font Awesome](http://fontawesome.io/)
-- [Unsplash](https://unsplash.com/)
-
-### Other:
-
-- [Jekyll](http://jekyllrb.com/)
-- [jQuery](http://jquery.com/)
-- [Susy](http://susy.oddbird.net/)
-- [Breakpoint](http://breakpoint-sass.com/)
-- [Magnific Popup](http://dimsemenov.com/plugins/magnific-popup/)
-- [FitVids.JS](http://fitvidsjs.com/)
-- [GreedyNav.js](https://github.com/lukejacksonn/GreedyNav)
-- [Smooth Scroll](https://github.com/cferdinandi/smooth-scroll)
-- [Gumshoe](https://github.com/cferdinandi/gumshoe)
-- [jQuery throttle / debounce](http://benalman.com/projects/jquery-throttle-debounce-plugin/)
-- [Lunr](http://lunrjs.com)
-- [Clipboard.js](https://clipboardjs.com)
-
-## License
-
-The MIT License (MIT)
-
-Copyright (c) 2013-2024 Michael Rose and contributors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-Minimal Mistakes incorporates icons from [The Noun Project](https://thenounproject.com/) 
-creators Garrett Knoll, Arthur Shlain, and tracy tam.
-Icons are distributed under Creative Commons Attribution 3.0 United States (CC BY 3.0 US).
-
-Minimal Mistakes incorporates [Font Awesome](http://fontawesome.io/),
-Copyright (c) 2017 Dave Gandy.
-Font Awesome is distributed under the terms of the [SIL OFL 1.1](http://scripts.sil.org/OFL) 
-and [MIT License](http://opensource.org/licenses/MIT).
-
-Minimal Mistakes incorporates photographs from [Unsplash](https://unsplash.com).
-
-Minimal Mistakes incorporates [Susy](http://susy.oddbird.net/),
-Copyright (c) 2017, Miriam Eric Suzanne.
-Susy is distributed under the terms of the [BSD 3-clause "New" or "Revised" License](https://opensource.org/licenses/BSD-3-Clause).
-
-Minimal Mistakes incorporates [Breakpoint](http://breakpoint-sass.com/).
-Breakpoint is distributed under the terms of the [MIT/GPL Licenses](http://opensource.org/licenses/MIT).
-
-Minimal Mistakes incorporates [FitVids.js](https://github.com/davatron5000/FitVids.js/),
-Copyright (c) 2013 Dave Rubert and Chris Coyier.
-FitVids is distributed under the terms of the [WTFPL License](http://www.wtfpl.net/).
-
-Minimal Mistakes incorporates [Magnific Popup](http://dimsemenov.com/plugins/magnific-popup/),
-Copyright (c) 2014-2016 Dmitry Semenov, http://dimsemenov.com.
-Magnific Popup is distributed under the terms of the MIT License.
-
-Minimal Mistakes incorporates [Smooth Scroll](http://github.com/cferdinandi/smooth-scroll),
-Copyright (c) 2019 Chris Ferdinandi.
-Smooth Scroll is distributed under the terms of the [MIT License](http://opensource.org/licenses/MIT).
-
-Minimal Mistakes incorporates [Gumshoejs](http://github.com/cferdinandi/gumshoe),
-Copyright (c) 2019 Chris Ferdinandi.
-Gumshoejs is distributed under the terms of the [MIT License](http://opensource.org/licenses/MIT).
-
-Minimal Mistakes incorporates [jQuery throttle / debounce](http://benalman.com/projects/jquery-throttle-debounce-plugin/),
-Copyright (c) 2010 "Cowboy" Ben Alman.
-jQuery throttle / debounce is distributed under the terms of the [MIT License](http://opensource.org/licenses/MIT).
-
-Minimal Mistakes incorporates [GreedyNav.js](https://github.com/lukejacksonn/GreedyNav),
-Copyright (c) 2015 Luke Jackson.
-GreedyNav.js is distributed under the terms of the [MIT License](http://opensource.org/licenses/MIT).
-
-Minimal Mistakes incorporates [Jekyll Group-By-Array](https://github.com/mushishi78/jekyll-group-by-array),
-Copyright (c) 2015 Max White <mushishi78@gmail.com>.
-Jekyll Group-By-Array is distributed under the terms of the [MIT License](http://opensource.org/licenses/MIT).
-
-Minimal Mistakes incorporates [@allejo's Pure Liquid Jekyll Table of Contents](https://allejo.io/blog/a-jekyll-toc-in-liquid-only/),
-Copyright (c) 2017 Vladimir Jimenez.
-Pure Liquid Jekyll Table of Contents is distributed under the terms of the [MIT License](http://opensource.org/licenses/MIT).
-
-Minimal Mistakes incorporates [Lunr](http://lunrjs.com),
-Copyright (c) 2018 Oliver Nightingale.
-Lunr is distributed under the terms of the [MIT License](http://opensource.org/licenses/MIT).
-
-Minimal Mistakes incorporates [clipboard.js](https://clipboardjs.com/),
-Copyright (c) 2021 Zeno Rocha.
-Clipboard.js is distributed under the terms of the [MIT License](https://opensource.org/licenses/MIT).
+Do not upload transcripts, private resumes, confidential research data, internal records, or other people's contact details. This repository is public.
