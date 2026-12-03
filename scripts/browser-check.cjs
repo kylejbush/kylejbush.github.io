@@ -30,6 +30,17 @@ const fs=require('fs');
   if(errors.length)throw Error(errors.join('\n'));
   await context.close();
  }
+ for(const width of [1440,390]){
+  const context=await browser.newContext({viewport:{width:1400,height:1000}});
+  const sheet=await context.newPage();
+  const shots=fs.readdirSync('screenshots').filter(x=>x.startsWith(width+'-'));
+  await sheet.setContent('<html><head><style>body{margin:0;background:#ccd4dc;font:16px Arial}.grid{display:grid;grid-template-columns:repeat(4,350px);align-items:start}figure{margin:0;padding:8px}img{width:334px;height:auto}figcaption{padding:8px;background:white}</style></head><body><div class="grid">'+shots.map(name=>'<figure><figcaption>'+name+'</figcaption><img src="data:image/png;base64,'+fs.readFileSync('screenshots/'+name).toString('base64')+'"></figure>').join('')+'</div></body></html>');
+  await sheet.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
+  const montage=await sheet.screenshot({type:'jpeg',quality:55,fullPage:true});
+  fs.writeFileSync('screenshots/review-'+width+'.jpg',montage);
+  console.log('REVIEW_IMAGE_'+width+'='+montage.toString('base64'));
+  await context.close();
+ }
  await browser.close();
  console.log('PASS: browser navigation, all project cards, desktop/tablet/mobile overflow, and WCAG automated audits');
 })().catch(e=>{console.error(e);process.exit(1)});
