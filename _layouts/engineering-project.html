@@ -3,7 +3,7 @@ layout: engineering
 ---
 {% assign cover_file = site.static_files | where: 'path', page.cover | first %}
 <article>
-<header class="project-heading"><div class="wrap"><a class="back-link" href="{{ '/portfolio/' | relative_url }}">All projects</a><p class="eyebrow">{{ page.disciplines | join: ' · ' | escape }}</p><h1>{{ page.title | escape }}</h1><p class="lead">{{ page.description | escape }}</p><dl class="project-facts"><div><dt>My role</dt><dd>{{ page.role | escape }}</dd></div><div><dt>Period</dt><dd>{{ page.period | escape }}</dd></div><div><dt>Status</dt><dd>{{ page.status | escape }}</dd></div><div><dt>Organization</dt><dd>{{ page.organization | escape }}</dd></div></dl></div></header>
+<header class="project-heading"><div class="wrap"><a class="back-link" href="{{ '/portfolio/' | relative_url }}"><span aria-hidden="true">←</span> All projects</a><p class="eyebrow">{{ page.disciplines | join: ' · ' | escape }}</p><h1>{{ page.title | escape }}</h1><p class="lead">{{ page.description | escape }}</p><dl class="project-facts"><div><dt>My role</dt><dd>{{ page.role | escape }}</dd></div><div><dt>Period</dt><dd>{{ page.period | escape }}</dd></div><div><dt>Status</dt><dd>{{ page.status | escape }}</dd></div><div><dt>Organization</dt><dd>{{ page.organization | escape }}</dd></div></dl></div></header>
 <div class="wrap project-body">
 {% if cover_file %}<figure class="project-cover"><a href="{{ page.cover | relative_url }}"><img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | default: page.title | escape }}"></a><figcaption>{{ page.cover_caption | escape }}{% include engineering-credit.html credit=page.cover_credit source=page.cover_source license=page.cover_license license_url=page.cover_license_url %}</figcaption></figure>{% endif %}
 <div class="prose">{{ content }}</div>
@@ -12,4 +12,22 @@ layout: engineering
 {% if gallery_count > 0 %}<section class="project-section"><h2>Images & engineering figures</h2><p class="muted">Select an image to view it at full size.</p><div class="gallery">{% for item in page.gallery %}{% assign asset = site.static_files | where: 'path', item.path | first %}{% if asset %}<figure><a href="{{ item.path | relative_url }}" aria-label="View full-size image: {{ item.alt | escape }}"><img src="{{ item.path | relative_url }}" alt="{{ item.alt | escape }}" loading="lazy"></a>{% if item.caption %}<figcaption>{{ item.caption | escape }}</figcaption>{% endif %}</figure>{% endif %}{% endfor %}</div></section>{% endif %}
 {% assign document_count = 0 %}{% for doc in page.documents %}{% assign asset = site.static_files | where: 'path', doc.path | first %}{% if asset %}{% assign document_count = document_count | plus: 1 %}{% endif %}{% endfor %}
 {% if document_count > 0 %}<section class="project-section"><h2>Reports & supporting documents</h2><ul class="documents">{% for doc in page.documents %}{% assign asset = site.static_files | where: 'path', doc.path | first %}{% if asset %}<li><strong>{{ doc.title | escape }}</strong><div><a href="{{ doc.path | relative_url }}">View <span class="sr-only">{{ doc.title | escape }}</span></a><a href="{{ doc.path | relative_url }}" download>Download <span class="sr-only">{{ doc.title | escape }}</span></a></div></li>{% endif %}{% endfor %}</ul></section>{% endif %}
-<p class="return"><a href="{{ '/portfolio/' | relative_url }}">Return to Project Portfolio</a></p></div></article>
+{% assign ordered_projects = site.projects | sort: 'order' %}
+{% assign previous_project = nil %}{% assign next_project = nil %}
+{% for project in ordered_projects %}{% if project.url == page.url %}
+{% unless forloop.first %}{% assign previous_index = forloop.index0 | minus: 1 %}{% assign previous_project = ordered_projects[previous_index] %}{% endunless %}
+{% unless forloop.last %}{% assign next_index = forloop.index0 | plus: 1 %}{% assign next_project = ordered_projects[next_index] %}{% endunless %}
+{% break %}{% endif %}{% endfor %}
+<nav class="project-pagination" aria-label="Project navigation">
+{% if previous_project %}<a class="project-step previous" href="{{ previous_project.url | relative_url }}" rel="prev"><span class="step-label">← Previous project</span><strong>{{ previous_project.title | escape }}</strong></a>{% endif %}
+{% if next_project %}<a class="project-step next" href="{{ next_project.url | relative_url }}" rel="next"><span class="step-label">Next project →</span><strong>{{ next_project.title | escape }}</strong></a>{% endif %}
+<a class="back-link portfolio-return" href="{{ '/portfolio/' | relative_url }}"><span aria-hidden="true">←</span> All projects</a>
+</nav>
+</div></article>
+<dialog class="image-lightbox" aria-label="Engineering image viewer">
+<div class="lightbox-toolbar"><a class="lightbox-original" target="_blank" rel="noopener">Open original image ↗</a><button type="button" class="lightbox-close" aria-label="Close image viewer" autofocus>×</button></div>
+<img class="lightbox-image" alt="">
+<div class="lightbox-caption" aria-live="polite"></div>
+<div class="lightbox-controls"><button type="button" class="lightbox-prev" aria-label="Previous image">←</button><span class="lightbox-count" aria-live="polite"></span><button type="button" class="lightbox-next" aria-label="Next image">→</button></div>
+</dialog>
+<script defer src="{{ '/assets/scripts/portfolio-lightbox.js' | relative_url }}"></script>

@@ -6,6 +6,24 @@
 <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.data.profile.name | escape }}</title>
 <meta name="description" content="{{ page.description | default: site.description | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
+{% assign share_title = site.title %}{% if page.title %}{% assign share_title = page.title | append: ' | ' | append: site.data.profile.name %}{% endif %}
+{% assign share_description = page.description | default: site.description %}
+{% assign share_image = '/assets/images/social-preview.png' %}
+{% assign share_alt = 'Kyle J. Bush — Aerospace Engineering Portfolio' %}
+{% if page.collection == 'projects' and page.cover %}{% assign share_cover = site.static_files | where: 'path', page.cover | first %}{% if share_cover %}{% assign share_image = page.cover %}{% assign share_alt = page.cover_alt | default: page.title %}{% endif %}{% endif %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:title" content="{{ share_title | escape }}">
+<meta property="og:description" content="{{ share_description | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ share_image | absolute_url }}">
+<meta property="og:image:alt" content="{{ share_alt | escape }}">
+{% if share_image == '/assets/images/social-preview.png' %}<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png">{% endif %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ share_title | escape }}">
+<meta name="twitter:description" content="{{ share_description | escape }}">
+<meta name="twitter:image" content="{{ share_image | absolute_url }}">
+<meta name="twitter:image:alt" content="{{ share_alt | escape }}">
 <meta name="theme-color" content="#142b40">
 <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon-kjb.svg' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}">
