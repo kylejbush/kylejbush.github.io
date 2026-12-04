@@ -131,3 +131,9 @@ body:has(.image-lightbox[open]){overflow:hidden}
 .project-documents .document-view:hover{background:#0d5051;border-color:#0d5051;color:white;text-decoration:none}
 .project-documents .document-view:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .project-documents + .project-pagination{margin-top:2rem;padding-top:2rem}
+
+/* Paired development-stage CAD figures; stack on narrow screens. */
+.project-cad-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin:1.5rem 0 2rem;align-items:start}
+.project-cad-grid .engineering-figure{margin:0;min-width:0}
+.project-cad-grid .engineering-figure img{display:block;width:100%;height:auto;object-fit:contain}
+@media(max-width:700px){.project-cad-grid{grid-template-columns:1fr;gap:1.25rem}}

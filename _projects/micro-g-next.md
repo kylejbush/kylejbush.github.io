@@ -5,8 +5,9 @@ status: "Completed"
 role: "Co-Founder, Team Lead, and Principal Investigator"
 organization: "University of Tennessee NASA Micro-g NExT Team"
 disciplines: ["Mechanical design","Hardware testing"]
-description: "Design, fabrication, and Neutral Buoyancy Laboratory testing of an adjustable mapbook holder for an astronaut EVA tool cart."
-tools: ["Fusion 360","Additive manufacturing","Waterjet cutting","Mechanical integration","Technical documentation"]
+description: "Development, fabrication, and testing of an adjustable lunar EVA mapbook holder at NASA's Neutral Buoyancy Laboratory."
+tools: ["Fusion 360","Mechanical design","Additive manufacturing","Waterjet cutting","Prototyping","Hardware integration","Hardware testing","Technical documentation","Engineering leadership"]
+tools_heading: "Tools & Technical Skills"
 order: 30
 cover: "/assets/images/micro-g-next/nbl-mapbook.webp"
 cover_alt: "Suited test participant holding the Tennessee Micro-g NExT mapbook underwater."
@@ -43,40 +44,44 @@ figures:
 gallery: []
 documents: []
 ---
-## Overview
-I co-founded and led the University of Tennessee's first NASA Micro-g NExT team. The team addressed Challenge 3: Lunar Mapbook Holder, developing an adjustable device for attachment to an astronaut EVA tool cart.
+## Project Overview
 
-## Engineering objectives
-The design considered glove-compatible operation, adjustable mechanical positioning and rotation, compact stowage, interchangeable mapbooks, material selection, dust tolerance, and operational safety. NASA Neutral Buoyancy Laboratory requirements guided hardware preparation and documentation.
+I co-founded and led the University of Tennessee's first NASA Micro-g NExT team. The team addressed NASA's Lunar Mapbook Holder challenge, developing an adjustable mechanical assembly designed to attach to an astronaut's EVA tool cart.
 
-## My responsibilities
-- Led technical development and served as the sole point of contact between NASA and the university team.
-- Prepared all project funding applications.
-- Contributed mechanical design using Fusion 360, prototype and final hardware fabrication, additive manufacturing, waterjet cutting, and assembly.
-- Prepared technical and safety compliance documentation and responded to NASA design feedback.
-- Presented the design at NASA Johnson Space Center and participated in final hardware testing at the Neutral Buoyancy Laboratory.
+The design needed to accommodate operation with astronaut gloves, adjustable positioning and rotation, interchangeable mapbooks, compact stowage, dust tolerance, and operational safety.
 
-The team began with seven members, with membership decreasing during development.
+## My Contributions
 
-## Design and CAD development
-The development-stage CAD views document the mapbook platform, retention features, articulated support, and mounting base. They show an evolving design, rather than a final as-built configuration; the support drawing explicitly marks joints as not finalized.
+- Co-founded the university's first Micro-g NExT team and led its technical development.
+- Served as principal investigator and the sole point of contact between NASA and the university team.
+- Prepared project funding applications.
+- Contributed to mechanical design, CAD modeling, prototyping, fabrication, and hardware assembly.
+- Prepared technical and safety documentation and addressed NASA design feedback.
+- Presented the design at NASA Johnson Space Center and participated in hardware testing at the Neutral Buoyancy Laboratory.
 
+## Engineering Approach
+
+### Mechanical Design
+
+The design incorporated an articulated support mechanism, rotating base, and mapbook retention assembly to accommodate adjustable positioning and mapbook replacement.
+
+Development-stage designs incorporated PLA+ printed components, steel retention clamps, a 6061 aluminum mounting base, and waterproof mapbook pages.
+
+<div class="project-cad-grid">
 {% include engineering-figure.html id="isometric" %}
-
 {% include engineering-figure.html id="support" %}
-
 {% include engineering-figure.html id="side" %}
-
 {% include engineering-figure.html id="top" %}
+</div>
 
-## Fabrication and integration
-My work included prototyping and final hardware fabrication, additive manufacturing, waterjet cutting, and mechanical assembly. NASA design feedback and technical and safety documentation guided preparation for the test campaign.
+### Fabrication and Integration
 
-## Neutral Buoyancy Laboratory testing
-I presented the design at NASA Johnson Space Center and participated in the final hardware testing at the Neutral Buoyancy Laboratory. The underwater photographs show the physical mapbook and its articulated mounting assembly in the test environment.
+Prototype development and hardware fabrication involved additive manufacturing, waterjet cutting, and mechanical assembly. The design was refined in response to NASA feedback and Neutral Buoyancy Laboratory safety requirements.
+
+## Results and Outcomes
+
+The team progressed from an initial design proposal through CAD development, prototype fabrication, hardware integration, and underwater testing at NASA's Neutral Buoyancy Laboratory.
+
+The completed hardware was evaluated in a simulated EVA environment, providing practical feedback on the mechanical assembly and its operation.
 
 {% include engineering-figure.html id="testing" %}
-
-This work provided experience carrying hardware through external design feedback and safety documentation into an operational test environment.
-
-This was a university hardware-development project. The test campaign did not establish flight qualification or confirm achievement of every functional objective.
