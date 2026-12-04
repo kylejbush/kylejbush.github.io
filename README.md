@@ -115,7 +115,17 @@ The page shows **View** and **Download** links for each uploaded file. Browsers 
 Upload the approved image as `assets/images/headshot.webp`. Once it exists, the home layout automatically replaces the neutral engineering-focus panel with the image. Upload another file with the same name to replace it. Use a real WebP; changing an extension does not convert an image. To use a different filename or format, edit `headshot` in `_data/profile.yml`.
 
 ## Upload or replace the resume
-Upload a public resume as `assets/documents/resume.pdf`. The navigation, home-page resume button, and contact download link appear automatically after the build. Replace that same file to update it. Remove the file to hide the links. The full Micro-g CAD source PDF and TNO report are intentionally not published. Add report links only after approving the public PDF.
+The public resume lives permanently at `assets/documents/resume.pdf`.
+
+1. Save the new public-facing PDF on your computer with the exact filename `resume.pdf`.
+2. In GitHub, open `assets/documents`, choose **Add file → Upload files**, and upload the replacement.
+3. Commit the change through a branch and merge after the checks pass, or commit to master when ready to publish.
+4. Wait for **Actions → pages build and deployment** to succeed, then open https://kylejbush.github.io/assets/documents/resume.pdf. Refresh the PDF viewer if it has cached the previous copy.
+
+No navigation, homepage, configuration, or code edits are needed. The main navigation **Resume** link and homepage **View Resume** button open this same file in a new tab. The Contact section also provides a direct download. The PDF is served unchanged, allowing browser viewing, downloading, and printing.
+
+The homepage intentionally omits Engineering Experience and Technical Skills sections. Individual project pages retain their engineering details. The full Micro-g CAD source PDF and TNO report remain unpublished.
+
 
 ## Personal information and LinkedIn
 Edit `_data/profile.yml`. The information is reused across pages. Update `graduation` after graduating, and revise `introduction` and `about` accordingly.

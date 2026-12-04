@@ -21,6 +21,22 @@ const fs=require('fs');
    await page.screenshot({path:'screenshots/'+width+'-'+(route==='/'?'home':route.replaceAll('/','-'))+'.png',fullPage:true});
   }
   await page.goto('http://127.0.0.1:4000/');
+  if(await page.getByRole('heading',{name:/^(Engineering experience|Technical skills)$/i}).count())throw Error('Redundant homepage sections');
+  const expectedPdf=fs.readFileSync('assets/documents/resume.pdf');
+  const response=await context.request.get('http://127.0.0.1:4000/assets/documents/resume.pdf');
+  if(response.status()!==200 || !response.headers()['content-type'].includes('application/pdf') || !(await response.body()).equals(expectedPdf))throw Error('Resume bytes or content type');
+  for(const link of [page.locator('nav a').filter({hasText:'Resume'}),page.getByRole('link',{name:'View Resume',exact:false})]){
+   if(await link.getAttribute('href')!=='/assets/documents/resume.pdf'||await link.getAttribute('target')!=='_blank')throw Error('Resume link configuration');
+   const popupPromise=page.waitForEvent('popup');
+   await link.click();
+   const popup=await popupPromise;
+   await popup.waitForURL('**/assets/documents/resume.pdf');
+   await popup.close();
+  }
+  const downloadPromise=page.waitForEvent('download');
+  await page.getByRole('link',{name:'Download resume (PDF)',exact:true}).click();
+  const download=await downloadPromise;
+  if(!fs.readFileSync(await download.path()).equals(expectedPdf))throw Error('Downloaded resume differs');
   await page.getByRole('link',{name:'Explore project portfolio'}).click();
   if(!page.url().endsWith('/portfolio/'))throw Error('Portfolio CTA');
   const cards=page.locator('.project-card>a');
