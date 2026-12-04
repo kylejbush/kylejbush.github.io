@@ -3,4 +3,4 @@
 <article class="project-card"><a href="{{ project.url | relative_url }}">
 {% if cover_file %}<img class="card-image" src="{{ project.cover | relative_url }}" alt="{{ project.cover_alt | default: project.title | escape }}" loading="lazy" width="720" height="420">{% endif %}
 <div class="card-content"><div class="card-meta"><span>{{ project.period | escape }}</span><span class="status">{{ project.status | escape }}</span></div><p class="eyebrow">{{ project.disciplines | join: ' · ' | escape }}</p><h2>{{ project.title | escape }}</h2><p>{{ project.description | escape }}</p><p class="card-role">{{ project.role | escape }}</p><span class="read-project">View project</span></div>
-</a></article>
+</a>{% if cover_file and project.cover_credit %}<div class="card-credit">{% include engineering-credit.html credit=project.cover_credit source=project.cover_source license=project.cover_license license_url=project.cover_license_url %}</div>{% endif %}</article>

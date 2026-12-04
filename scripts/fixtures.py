@@ -1,5 +1,5 @@
 from pathlib import Path
-import sys, shutil
+import sys, shutil, re
 paths = [Path('_projects/zz-maintenance-check.md'), Path('assets/images/qa'), Path('assets/documents/qa')]
 if sys.argv[1] == 'remove':
     for p in paths:
@@ -18,7 +18,7 @@ else:
     # The headshot fixture uses PNG and a temporary profile path to avoid false JPEG labeling.
     profile = Path('_data/profile.yml')
     Path('/tmp/portfolio-profile.yml').write_bytes(profile.read_bytes())
-    profile.write_text(profile.read_text().replace('/assets/images/headshot.jpg', '/assets/images/qa/image.png'))
+    profile.write_text(re.sub(r'^headshot:.*$', 'headshot: /assets/images/qa/image.png', profile.read_text(), flags=re.M))
     pdf = b'%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 100 100]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF'
     Path('assets/documents/qa/test.pdf').write_bytes(pdf)
     resume = Path('assets/documents/resume.pdf')
