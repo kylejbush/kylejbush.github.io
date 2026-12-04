@@ -6,7 +6,7 @@ role: "Undergraduate Researcher"
 organization: "University of Tennessee — Institute for Advanced Materials and Manufacturing"
 disciplines: ["Materials research","Experimental testing"]
 description: "Experimental investigation of alternative adhesive formulations for direct ink writing through materials preparation, thermal characterization, and mechanical testing."
-tools: ["FDM","SLA","DLP","Direct ink writing","Resin sample preparation","Mechanical testing","Fusion 360","PreForm","Ultimaker Cura"]
+tools: ["Fused deposition modeling","Stereolithography","Digital light processing","Direct ink writing","Resin sample preparation","Mechanical testing","Fusion 360","PreForm","Ultimaker Cura"]
 tools_heading: "Tools & Technical Skills"
 order: 70
 cover: ""
