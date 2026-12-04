@@ -101,5 +101,6 @@ body:has(.image-lightbox[open]){overflow:hidden}
 .portfolio-overview{background:var(--ink);color:var(--paper)}
 .portfolio-overview .page-heading .eyebrow,.portfolio-overview .page-heading .lead{color:#c7d7e2}
 .portfolio-overview .project-card{color:var(--ink)}
-.portfolio-overview .project-card:hover{box-shadow:0 4px 14px rgba(0,0,0,.16)}
+.portfolio-overview .project-card:hover{border-color:#8ed2d1;box-shadow:0 0 0 2px #8ed2d1,0 5px 18px rgba(0,0,0,.22);background:#f5fbfb}
+.portfolio-overview .project-card:focus-within{outline:3px solid #8ed2d1;outline-offset:3px}
 @media print{.portfolio-overview{background:white;color:var(--ink)}.portfolio-overview .page-heading .eyebrow,.portfolio-overview .page-heading .lead{color:var(--ink)}}
