@@ -8,7 +8,7 @@ disciplines: ["Mechanical design","Hardware testing"]
 description: "Development, fabrication, and testing of an adjustable lunar EVA mapbook holder at NASA's Neutral Buoyancy Laboratory."
 tools: ["Fusion 360","Mechanical design","Additive manufacturing","Waterjet cutting","Prototyping","Hardware integration","Hardware testing","Technical documentation","Engineering leadership"]
 tools_heading: "Tools & Technical Skills"
-order: 30
+order: 50
 cover: "/assets/images/micro-g-next/nbl-mapbook.webp"
 cover_alt: "Suited test participant holding the Tennessee Micro-g NExT mapbook underwater."
 cover_caption: "University of Tennessee Micro-g NExT lunar EVA mapbook during underwater testing at NASA's Neutral Buoyancy Laboratory, 2024."

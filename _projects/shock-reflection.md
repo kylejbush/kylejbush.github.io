@@ -8,7 +8,7 @@ disciplines: ["Aerodynamics","Numerical analysis"]
 description: "Numerical investigation of regular and Mach shock reflections with comparison to published aerothermodynamics research."
 tools: ["MATLAB","Compressible flow","Oblique shock theory","Shock polar analysis","Numerical root-finding","Numerical optimization","Technical visualization","Literature comparison"]
 tools_heading: "Tools & Technical Skills"
-order: 36
+order: 40
 cover: ""
 cover_alt: ""
 card_cover: "/assets/images/shock-reflection/shock-angle.webp"

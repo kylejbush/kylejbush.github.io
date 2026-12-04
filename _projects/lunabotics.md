@@ -7,7 +7,7 @@ organization: "University of Tennessee NASA Lunabotics Team"
 disciplines: ["Mechanical design","Robotics"]
 description: "Mechanical design assistance and administrative support for a university regolith-handling robot team."
 tools: ["Fusion 360","Mechanical design","Funding applications","Team reporting"]
-order: 50
+order: 60
 cover: "/assets/images/lunabotics/robot.webp"
 cover_alt: "Complete Tennessee Lunabotics robot with orange wheels, aluminum chassis and raised regolith-handling mechanism."
 cover_caption: "The University of Tennessee team's Lunabotics robot during development. The complete robot represents the work of the larger team."

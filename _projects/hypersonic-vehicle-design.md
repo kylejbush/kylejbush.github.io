@@ -8,7 +8,7 @@ disciplines: ["Compressible flow","Propulsion","Aerodynamics"]
 description: "Computational study of propulsion and aerodynamic tradeoffs in a conceptual hypersonic vehicle."
 tools: ["MATLAB","Compressible flow","Hypersonic aerodynamics","Propulsion analysis","Numerical methods","Engineering trade studies","Technical documentation"]
 tools_heading: "Tools & Technical Skills"
-order: 34
+order: 30
 cover: ""
 cover_alt: ""
 gallery: []

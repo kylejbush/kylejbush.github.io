@@ -7,7 +7,7 @@ organization: "University of Tennessee — Institute for Advanced Materials and 
 disciplines: ["Materials research","Experimental testing"]
 description: "Experimental materials work investigating alternative adhesive formulations for direct ink writing."
 tools: ["FDM / SLA / DLP / DIW","Differential scanning calorimetry","Fusion 360","PreForm","Ultimaker Cura"]
-order: 40
+order: 70
 cover: ""
 cover_alt: ""
 card_cover: /assets/images/projects/additive-manufacturing-preview.webp
