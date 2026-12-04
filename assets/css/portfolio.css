@@ -43,3 +43,56 @@ html{scroll-padding-top:7rem}
 body:has(.image-lightbox[open]){overflow:hidden}
 @media(max-width:560px){.project-pagination{grid-template-columns:1fr}.project-pagination .next{grid-column:1;text-align:left}.project-body .prose th,.project-body .prose td{padding:.55rem;font-size:.9rem}.image-lightbox{padding:.65rem}.lightbox-image{max-height:58vh}}
 @media print{.project-pagination,.image-lightbox{display:none!important}}
+
+/* Final visual refinement: retain the existing palette and typography. */
+.header-inner{padding-block:1.05rem}
+.site-header nav a{padding:.4rem 0}
+.button,.back-link,.project-pagination .project-step,.image-lightbox button{border-radius:6px}
+.button,.back-link{font-weight:600}
+.actions{gap:.85rem}
+.section{padding-block:4rem}
+.home-about{grid-template-columns:minmax(150px,1fr) minmax(0,2.5fr);gap:3rem}
+.home-about .prose{max-width:72ch}
+.education{margin-top:1.75rem;padding:1.25rem 1.5rem;border:1px solid var(--line);border-radius:8px;background:var(--wash)}
+.education h3{font-size:.9rem;letter-spacing:.065em;text-transform:uppercase;color:var(--muted);margin:0 0 .7rem;font-weight:650}
+.education .education-degree{font-size:1.08rem;line-height:1.4;margin-bottom:.4rem}
+.education .education-institution{line-height:1.5}
+.education .education-date{font-size:.9rem;color:var(--muted);margin-top:.8rem}
+.page-heading{padding-block:3.25rem 2rem}
+.page-heading h1,.project-heading h1,.project-card h2{text-wrap:balance;overflow-wrap:break-word}
+.page-heading h1{margin-bottom:1.1rem}
+.page-heading .lead,.project-heading .lead{text-wrap:pretty}
+.project-card{border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.project-card:hover{background:var(--paper);border-color:#a8bac3;box-shadow:0 4px 14px rgba(20,43,64,.08)}
+.card-media{position:relative;border-bottom:1px solid var(--line)}
+.card-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.card-placeholder{width:56px;height:56px;color:#8195a3}
+.card-content{padding:1.75rem}
+.card-meta{margin-bottom:1rem}
+.project-card .eyebrow{margin-bottom:.8rem}
+.project-card h2{margin-bottom:.85rem;line-height:1.25}
+.card-content p{margin-bottom:1rem}
+.read-project{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none}
+.project-card:hover .read-project{text-decoration:underline}
+.project-heading{padding:2.25rem 0}
+.project-heading .back-link{margin-bottom:1.35rem}
+.project-heading .eyebrow{margin-bottom:.7rem}
+.project-heading h1{font-size:clamp(2rem,3.8vw,3.3rem);max-width:1040px;margin-bottom:1.05rem}
+.project-heading .lead{margin-bottom:0;max-width:78ch}
+.project-facts{margin-top:1.5rem;padding-top:1.15rem;gap:1.5rem}
+.project-facts dd{line-height:1.45;overflow-wrap:break-word}
+.project-body{padding-block:3rem}
+.project-body .prose{max-width:75ch}
+.prose h2{margin-top:2.25rem;margin-bottom:1rem;text-wrap:pretty}
+.prose p{margin-bottom:1.1rem}
+.education p{margin-bottom:0}
+.project-section{margin-top:2.75rem;padding-top:1.75rem}
+.project-cover{margin-bottom:2.5rem}
+.project-body figure img{border-radius:4px}
+.project-body figcaption{font-size:.9rem;line-height:1.5;padding-top:.65rem;overflow-wrap:anywhere}
+.project-body .lightbox-trigger{display:block;position:relative}
+.project-body .lightbox-trigger::after{content:"";position:absolute;right:.7rem;top:.7rem;width:32px;height:32px;border:1px solid var(--line);border-radius:6px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23142b40' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7'/%3E%3C/svg%3E") center/19px no-repeat;box-shadow:0 1px 4px rgba(20,43,64,.12);pointer-events:none}
+.project-body .lightbox-trigger:hover::after{border-color:var(--accent)}
+@media(max-width:800px){.header-inner{padding-block:.8rem}.home-about{grid-template-columns:1fr;gap:1.1rem}.section{padding-block:3rem}.card-content{padding:1.4rem}.project-heading{padding:1.8rem 0}.project-facts{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.header-inner{padding-block:.6rem;gap:.35rem}.site-header nav a{padding:.2rem 0}.project-heading h1{font-size:clamp(1.9rem,7vw,2.5rem)}.project-heading .back-link{margin-bottom:1.1rem}.education{padding:1.1rem}.project-body{padding-block:2rem}.project-section{margin-top:2.25rem;padding-top:1.5rem}.card-content{padding:1.25rem}}
+@media print{.section,.project-body{padding-block:1rem}.project-body .lightbox-trigger::after{display:none}.back-link{display:none}}
