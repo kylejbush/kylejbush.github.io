@@ -1,0 +1,1 @@
+{% if include.credit %}<span class="image-credit">{% if include.source %}<a href="{{ include.source | escape }}">{{ include.credit | escape }}</a>{% else %}{{ include.credit | escape }}{% endif %}{% if include.license_url %} · <a href="{{ include.license_url | escape }}">{{ include.license | escape }}</a>{% endif %}</span>{% endif %}

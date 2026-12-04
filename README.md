@@ -25,7 +25,7 @@ The check workflow does not deploy and has read-only repository permissions. If 
 | Name, email, biography, education, graduation, experience, skills, LinkedIn | `_data/profile.yml` |
 | Project text and metadata | `_projects/*.md` |
 | New project template | `templates/project.md` (not published) |
-| Headshot | `assets/images/headshot.jpg` |
+| Headshot | `assets/images/headshot.webp` |
 | Resume | `assets/documents/resume.pdf` |
 | Project images | `assets/images/project-name/` |
 | Reports | `assets/documents/project-name/` |
@@ -81,7 +81,7 @@ cover_alt: "Describe the actual trajectory figure, including its important visua
 cover_caption: "Describe the model, reference frame, and relevant limitations."
 ```
 
-Use the real content of the image for alternative text. Covers use a cropped presentation on cards and an uncropped view on the project page. Upload web-sized images where practical; preserve adequate resolution for technical labels.
+Use the real content of the image for alternative text. Covers are contained without cropping on both cards and project pages, preserving technical plots and portrait robot photographs. Upload web-sized images where practical; preserve adequate resolution for technical labels.
 
 ## Add multiple figures or photographs
 Replace `gallery: []` with this structure, adjusting the actual filenames and descriptions:
@@ -112,10 +112,10 @@ documents:
 The page shows **View** and **Download** links for each uploaded file. Browsers may open or download PDFs according to the visitor's settings. Change `title` to rename a document's displayed label. Documents are not embedded in an inaccessible iframe. A missing path produces no public link.
 
 ## Replace or add your headshot
-Upload the approved image as `assets/images/headshot.jpg`. Once it exists, the home layout automatically replaces the neutral engineering-focus panel with the image. Upload another file with the same name to replace it. Use a real JPEG; renaming a PNG extension does not convert it. To use a different filename or format, edit `headshot` in `_data/profile.yml`.
+Upload the approved image as `assets/images/headshot.webp`. Once it exists, the home layout automatically replaces the neutral engineering-focus panel with the image. Upload another file with the same name to replace it. Use a real WebP; changing an extension does not convert an image. To use a different filename or format, edit `headshot` in `_data/profile.yml`.
 
 ## Upload or replace the resume
-Upload a public resume as `assets/documents/resume.pdf`. The navigation, home-page resume button, and contact download link appear automatically after the build. Replace that same file to update it. Remove the file to hide the links. No resume or report has been supplied with this initial redesign.
+Upload a public resume as `assets/documents/resume.pdf`. The navigation, home-page resume button, and contact download link appear automatically after the build. Replace that same file to update it. Remove the file to hide the links. The full Micro-g CAD source PDF and TNO report are intentionally not published. Add report links only after approving the public PDF.
 
 ## Personal information and LinkedIn
 Edit `_data/profile.yml`. The information is reused across pages. Update `graduation` after graduating, and revise `introduction` and `about` accordingly.
@@ -139,9 +139,22 @@ The check workflow builds using GitHub's Jekyll Pages action. It checks local li
 
 Browser checks use desktop, tablet, and mobile sizes to check overflow, navigation, cards, page errors, and accessibility. Screenshots are generated for review. Temporary fixtures are excluded from final screenshots.
 
-The code has no analytics, external fonts, client-side dependencies, or required JavaScript. The browser tools are for testing only.
+The site has no analytics, external fonts, client-side dependencies, or required JavaScript. The browser tools are for testing only.
 
 ## Implementation notes
 The active layouts are `_layouts/engineering.html` and `_layouts/engineering-project.html`. Styling is `assets/css/portfolio.css`; cards use `_includes/engineering-card.html`. Optional assets are checked against Jekyll's static-file inventory at build time. Uploading an image or PDF and rebuilding activates it without layout edits.
 
 Do not upload transcripts, private resumes, confidential research data, internal records, or other people's contact details. This repository is public.
+
+## Place figures within project sections
+Use a `figures` list in the project front matter, with unique `id`, `path`, `alt`, and `caption` fields. Insert a figure between paragraphs using:
+
+```liquid
+{% include engineering-figure.html id="side" %}
+```
+
+Keep blank lines around the include. Figure images link to their full-resolution files. Existing `gallery` entries still render together at the bottom of a project.
+
+Optional attribution fields on figures are `credit`, `source`, `license`, and `license_url`. For cover images, prefix each with `cover_`. Credits appear on the project page and on cards that use the cover. The NASA underwater photographs link to their exact Flickr source and listed CC BY-NC-SA 2.0 license. Preserve those credits and license links when replacing images; the image license is separate from the site's code license.
+
+The CAD images are development-stage views extracted from the supplied PDF, with only surrounding whitespace removed. Their original annotations remain intact. The TNO trajectory is extracted from Figure 1 of the submitted report. Neither source PDF is included in this repository update. The Lunabotics group photograph is included with Kyle's authorization.

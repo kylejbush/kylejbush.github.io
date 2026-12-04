@@ -1,0 +1,7 @@
+{% assign figure = page.figures | where: 'id', include.id | first %}{% assign figure_file = site.static_files | where: 'path', figure.path | first %}
+{% if figure_file %}
+<figure class="engineering-figure">
+<a href="{{ figure.path | relative_url }}" aria-label="View full-size image: {{ figure.alt | escape }}"><img src="{{ figure.path | relative_url }}" alt="{{ figure.alt | escape }}" loading="lazy"></a>
+<figcaption>{{ figure.caption | escape }}{% include engineering-credit.html credit=figure.credit source=figure.source license=figure.license license_url=figure.license_url %}</figcaption>
+</figure>
+{% endif %}
