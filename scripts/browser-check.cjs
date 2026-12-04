@@ -27,10 +27,11 @@ const fs=require('fs');
   if(response.status()!==200 || !response.headers()['content-type'].includes('application/pdf') || !(await response.body()).equals(expectedPdf))throw Error('Resume bytes or content type');
   for(const link of [page.locator('nav a').filter({hasText:'Resume'}),page.getByRole('link',{name:'View Resume',exact:false})]){
    if(await link.getAttribute('href')!=='/assets/documents/resume.pdf'||await link.getAttribute('target')!=='_blank')throw Error('Resume link configuration');
+   const requestPromise=context.waitForEvent('request',r=>r.url()==='http://127.0.0.1:4000/assets/documents/resume.pdf');
    const popupPromise=page.waitForEvent('popup');
    await link.click();
    const popup=await popupPromise;
-   await popup.waitForURL('**/assets/documents/resume.pdf');
+   await requestPromise;
    await popup.close();
   }
   const downloadPromise=page.waitForEvent('download');
