@@ -1,7 +1,7 @@
 name: Portfolio checks
 on:
   push:
-    branches: [portfolio-redesign]
+    branches: ['portfolio-*']
   pull_request:
     branches: [master]
 permissions:
