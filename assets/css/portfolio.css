@@ -119,3 +119,15 @@ body:has(.image-lightbox[open]){overflow:hidden}
 .project-highlights dd span{font-size:.95rem;color:var(--accent);font-weight:600}
 .inline-project-cover{margin:1.75rem 0}
 @media(max-width:560px){.project-highlights{gap:.9rem;padding:1rem;margin-bottom:2rem}.project-highlights dd strong{font-size:clamp(1.15rem,5vw,1.6rem)}.project-highlights dt{font-size:.78rem}.project-highlights dd span{font-size:.8rem}}
+
+/* Compact supporting report presentation with one clear primary action. */
+.project-documents .documents{margin:1rem 0 0}
+.project-documents .documents li{padding:0 0 1rem;border-bottom:1px solid var(--line)}
+.project-documents .documents li:last-child{padding-bottom:0;border-bottom:0}
+.project-documents .documents li strong{display:block;line-height:1.5}
+.project-documents .documents li p.muted{margin:.3rem 0 .85rem}
+.project-documents .documents li div{align-items:center;flex-wrap:wrap;gap:.75rem;margin-top:.5rem}
+.project-documents .document-view{background:var(--accent);border-color:var(--accent);color:white;padding:.65rem 1rem;text-decoration:none;line-height:1.5}
+.project-documents .document-view:hover{background:#0d5051;border-color:#0d5051;color:white;text-decoration:none}
+.project-documents .document-view:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.project-documents + .project-pagination{margin-top:2rem;padding-top:2rem}
