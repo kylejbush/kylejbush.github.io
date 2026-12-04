@@ -10,6 +10,8 @@ tools: ["FDM / SLA / DLP / DIW","Differential scanning calorimetry","Fusion 360"
 order: 40
 cover: ""
 cover_alt: ""
+card_cover: /assets/images/projects/additive-manufacturing-preview.webp
+card_cover_alt: "3D-printed University of Tennessee T sample"
 gallery: []
 documents: []
 ---
