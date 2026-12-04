@@ -24,8 +24,6 @@ documents: []
 
 The University of Tennessee NASA Lunabotics team developed a robotic system designed to collect and transport simulated lunar regolith as part of NASA's Lunabotics Challenge.
 
-The project involved approximately 40 team members working collaboratively on robotic system development.
-
 ## My Contributions
 
 - Assisted with mechanical design and CAD modeling of the regolith-handling scoop mechanism using Fusion 360.
