@@ -32,7 +32,7 @@ I am responsible for both interplanetary legs. I evaluate Earth departure, the J
 
 I extended a GMAT script that a teammate developed for an earlier individual project. I use GMAT to refine encounter conditions and assess how changes in the gravitational force model affect the trajectory.
 
-I compare GMAT propagation with a separate Python/SciPy model using JPL SPICE ephemerides. This work includes checking reference frames and evaluating trajectory sensitivity. I use AI assistance for computational development and make the modeling decisions and interpret the comparisons.
+I compare GMAT propagation with a separate Python/SciPy model using JPL SPICE ephemerides. This work includes checking reference frames and evaluating trajectory sensitivity. I use AI assistance for computational development. I choose the modeling assumptions and interpret differences between the two implementations.
 
 ## Current Status
 

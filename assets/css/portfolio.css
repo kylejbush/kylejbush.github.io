@@ -155,3 +155,14 @@ body:has(.image-lightbox[open]){overflow:hidden}
 .project-body .engineering-figure .lightbox-trigger::after{top:.2rem;right:.25rem}
 
 @media(max-width:560px){.project-highlights dd strong{font-size:clamp(1rem,4.2vw,1.35rem);overflow-wrap:anywhere}}
+
+/* Reserve space for lazy-loaded figures as they enter the viewport. */
+.engineering-figure img[src$="cad-isometric.png"]{aspect-ratio:auto 2093/1238}
+.engineering-figure img[src$="cad-support.png"]{aspect-ratio:auto 1875/1031}
+.engineering-figure img[src$="cad-side.png"]{aspect-ratio:auto 1114/920}
+.engineering-figure img[src$="cad-top.png"]{aspect-ratio:auto 1114/940}
+.engineering-figure img[src$="nbl-mechanism.webp"]{aspect-ratio:auto 799/533}
+.engineering-figure img[src$="team.webp"]{aspect-ratio:auto 2048/1365}
+.engineering-figure img[src$="pressure-deflection.webp"]{aspect-ratio:auto 624/592}
+.engineering-figure img[src$="shock-angle.webp"]{aspect-ratio:auto 527/480}
+.engineering-figure img[src*="/hypersonic-vehicle-design/"]{aspect-ratio:auto 4/3}
