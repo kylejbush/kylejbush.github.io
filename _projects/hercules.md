@@ -10,6 +10,12 @@ tools: ["NASA GMAT","Python / SciPy","JPL SPICE","Multi-body propagation"]
 order: 10
 card_cover: /assets/images/hercules/outbound.svg
 card_cover_alt: "Preliminary outbound sequence from Earth via Jupiter to Titan, not to scale."
+card_cover_remote: "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA14909.jpg"
+card_cover_remote_alt: "Cassini natural-color reference photograph of Titan in front of Saturn and its rings, taken May 21, 2011."
+card_cover_credit: "Titan reference image: NASA/JPL-Caltech/Space Science Institute"
+card_cover_source: "https://www.jpl.nasa.gov/images/pia14909-titan-up-front/"
+card_cover_license: "JPL image use policy"
+card_cover_license_url: "https://www.jpl.nasa.gov/jpl-image-use-policy/"
 tools_heading: "Tools & Technical Skills"
 highlights:
   - {value: "≈5", unit: "years", label: "Preliminary outbound flight time"}
