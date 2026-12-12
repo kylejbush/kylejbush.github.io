@@ -6,6 +6,8 @@ root = Path('_site')
 fixture = '--fixture' in sys.argv
 sources = sorted(Path('_projects').glob('*.md'), key=lambda p: int(re.search(r'^order: ([0-9]+)', p.read_text(), re.M).group(1)))
 slugs = [p.stem for p in sources]
+orders=[int(re.search(r'^order: ([0-9]+)', p.read_text(), re.M).group(1)) for p in sources]
+assert len(set(orders))==len(orders), 'Duplicate project order'
 class Page(HTMLParser):
     def __init__(self):
         super().__init__(); self.links=[]; self.h1=0; self.images=[]

@@ -18,6 +18,7 @@ const fs=require('fs');
    if(await page.locator('h1').count()!==1)throw Error('Missing heading '+route);
    const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
    if(audit.violations.length)throw Error(JSON.stringify({route,width,violations:audit.violations}));
+   await page.locator("main img[src]").evaluateAll(images=>Promise.all(images.map(img=>{img.loading="eager";return img.decode()})));
    await page.screenshot({path:'screenshots/'+width+'-'+(route==='/'?'home':route.replaceAll('/','-'))+'.png',fullPage:true});
   }
   await page.goto('http://127.0.0.1:4000/');
@@ -34,15 +35,22 @@ const fs=require('fs');
    await requestPromise;
    await popup.close();
   }
-  const downloadPromise=page.waitForEvent('download');
-  await page.getByRole('link',{name:'Download resume (PDF)',exact:true}).click();
-  const download=await downloadPromise;
-  if(!fs.readFileSync(await download.path()).equals(expectedPdf))throw Error('Downloaded resume differs');
-  await page.getByRole('link',{name:'Explore project portfolio'}).click();
+  const featured=page.locator('.featured .project-card>a');
+  if(await featured.count()!==2)throw Error('Expected two featured projects');
+  for(const card of await featured.all()){
+   const href=await card.getAttribute('href');
+   await card.click();
+   if(new URL(page.url()).pathname!==href)throw Error('Featured project destination');
+   await page.getByRole('link',{name:'Home',exact:true}).click();
+  }
+  await page.getByRole('link',{name:'View All Projects'}).click();
+  if(!page.url().endsWith('/portfolio/'))throw Error('All projects CTA');
+  await page.getByRole('link',{name:'Home',exact:true}).click();
+  await page.getByRole('link',{name:'View Project Portfolio'}).click();
   if(!page.url().endsWith('/portfolio/'))throw Error('Portfolio CTA');
   const cards=page.locator('.project-card>a');
   if(await cards.count()!==slugs.length)throw Error('Project count');
-  for(let i=0;i<slugs.length;i++){await cards.nth(i).click();await page.getByRole('link',{name:'Return to Project Portfolio'}).click()}
+  for(let i=0;i<slugs.length;i++){await cards.nth(i).click();await page.locator('.portfolio-return').click()}
   await page.getByRole('link',{name:'Home',exact:true}).click();
   if(errors.length)throw Error(errors.join('\n'));
   await context.close();

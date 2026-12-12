@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360">
+<title>Preliminary outbound mission sequence from Earth via Jupiter to Titan</title>
+<rect width="720" height="360" fill="#eaf2f4"/>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#142b40">
+<text x="360" y="49" font-size="19" font-weight="bold" letter-spacing="2">PRELIMINARY OUTBOUND SEQUENCE</text>
+<path d="M144 158H265m-14-11 14 11-14 11M450 158H565m-14-11 14 11-14 11" fill="none" stroke="#116768" stroke-width="4"/>
+<circle cx="101" cy="158" r="33" fill="#317492"/><path d="M78 144q28-25 30 0t15 22q-20 32-29 0z" fill="#a9d4c7"/>
+<clipPath id="j"><circle cx="360" cy="158" r="68"/></clipPath>
+<g clip-path="url(#j)"><circle cx="360" cy="158" r="68" fill="#e2c399"/><path d="M285 118Q360 136 435 118M285 150Q360 166 435 150M285 187Q360 203 435 187" stroke="#a96b4b" stroke-width="13" fill="none"/><ellipse cx="389" cy="191" rx="15" ry="8" fill="#894931"/></g>
+<circle cx="615" cy="158" r="27" fill="#d79d48" stroke="#f0d398" stroke-width="7"/>
+<g font-size="28" font-weight="bold"><text x="101" y="265">Earth</text><text x="360" y="265">Jupiter</text><text x="615" y="265">Titan</text></g>
+<g font-size="22" fill="#355365"><text x="101" y="297">Departure</text><text x="360" y="297">Gravity assist</text><text x="615" y="297">Arrival</text></g>
+<text x="360" y="341" font-size="17">Schematic · Not to scale</text></g></svg>

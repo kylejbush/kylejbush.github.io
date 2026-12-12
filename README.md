@@ -63,7 +63,7 @@ period: "Spring 2027"
 status: "Ongoing"
 role: "Your actual role"
 organization: "Your organization"
-order: 60
+order: 80
 disciplines: ["Propulsion", "Testing"]
 tools: ["MATLAB", "Fusion 360"]
 ```
@@ -122,9 +122,15 @@ The public resume lives permanently at `assets/documents/resume.pdf`.
 3. Commit the change through a branch and merge after the checks pass, or commit to master when ready to publish.
 4. Wait for **Actions → pages build and deployment** to succeed, then open https://kylejbush.github.io/assets/documents/resume.pdf. Refresh the PDF viewer if it has cached the previous copy.
 
-No navigation, homepage, configuration, or code edits are needed. The main navigation **Resume** link and homepage **View Resume** button open this same file in a new tab. The Contact section also provides a direct download. The PDF is served unchanged, allowing browser viewing, downloading, and printing.
+No navigation, homepage, configuration, or code edits are needed. The main navigation **Resume** link and homepage **View Resume** button open this same file in a new tab. The PDF is served unchanged, allowing browser viewing, downloading, and printing.
 
-The homepage intentionally omits Engineering Experience and Technical Skills sections. Individual project pages retain their engineering details. The full Micro-g CAD source PDF and TNO report remain unpublished.
+The homepage intentionally omits Engineering Experience and Technical Skills sections. Individual project pages retain their engineering details. The UZ413 report is public. The full Micro-g CAD source PDF remains unpublished.
+
+## Featured Projects
+
+In `_data/profile.yml`, set `featured_projects` to two distinct project filenames without the .md extension, in display order. Example: `[hercules, micro-g-next]`. The cards reuse each project’s title, description, role, dates, status, thumbnail and applicable credit. Use `card_cover` and `card_cover_alt` for an overview-only illustration. The HERCULES diagram is a schematic, not propagated data.
+
+The portfolio and previous/next links use ascending numeric `order`. Give each project a unique integer and place newer work first. Open a portfolio-* branch to run the browser checks before publishing.
 
 
 ## Personal information and LinkedIn

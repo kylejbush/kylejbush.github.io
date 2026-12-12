@@ -5,7 +5,7 @@ status: "Completed"
 role: "Co-Founder, Team Lead, and Principal Investigator"
 organization: "University of Tennessee NASA Micro-g NExT Team"
 disciplines: ["Mechanical design","Hardware testing"]
-description: "Development, fabrication, and testing of an adjustable lunar EVA mapbook holder at NASA's Neutral Buoyancy Laboratory."
+description: "I co-founded and led UT’s first Micro-g NExT team through design, fabrication, and underwater evaluation of a lunar mapbook holder at NASA Johnson Space Center."
 tools: ["Fusion 360","Mechanical design","Additive manufacturing","Waterjet cutting","Prototyping","Hardware integration","Hardware testing","Technical documentation","Engineering leadership"]
 tools_heading: "Tools & Technical Skills"
 order: 50
@@ -80,8 +80,6 @@ Prototype development and hardware fabrication involved additive manufacturing, 
 
 ## Results and Outcomes
 
-The team progressed from an initial design proposal through CAD development, prototype fabrication, hardware integration, and underwater testing at NASA's Neutral Buoyancy Laboratory.
-
-The completed hardware was evaluated in a simulated EVA environment, providing practical feedback on the mechanical assembly and its operation.
+Our prototype met the requirements for underwater evaluation at NASA’s Neutral Buoyancy Laboratory. During simulated EVA testing, the assembly did not meet every operational objective. The photographs show the hardware as evaluated, while the CAD views above document earlier design work.
 
 {% include engineering-figure.html id="testing" %}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.data.profile.name | escape }}</title>
+<title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.data.profile.name | escape }}{% unless page.title %} | Aerospace Engineering Portfolio{% endunless %}</title>
 <meta name="description" content="{{ page.description | default: site.description | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 {% assign share_title = site.title %}{% if page.title %}{% assign share_title = page.title | append: ' | ' | append: site.data.profile.name %}{% endif %}

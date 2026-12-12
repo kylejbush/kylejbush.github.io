@@ -5,7 +5,7 @@ status: "Completed"
 role: "Individual Course Project"
 organization: "University of Tennessee — AE 351"
 disciplines: ["Aerodynamics","Numerical analysis"]
-description: "Numerical investigation of regular and Mach shock reflections with comparison to published aerothermodynamics research."
+description: "I computed regular and Mach reflection boundaries in MATLAB and compared shock polars with published research."
 tools: ["MATLAB","Compressible flow","Oblique shock theory","Shock polar analysis","Numerical root-finding","Numerical optimization","Technical visualization","Literature comparison"]
 tools_heading: "Tools & Technical Skills"
 order: 40
@@ -74,7 +74,7 @@ At a freestream Mach number of 6, the analysis predicted the following shock ref
 | Detachment shock angle | 39.46° |
 | Dual-solution domain width | 10.51° |
 
-The project resulted in a MATLAB computational model, two primary engineering figures, and a technical report documenting the analytical methodology and results.
+The difference between the two limiting shock angles was 10.51° at Mach 6. The pressure-deflection diagram illustrates Mach 5, and the plotted Mach sweep ends at 5. The table reports a separate Mach 6 calculation from the course project.
 
 ## Modeling Assumptions
 
@@ -82,6 +82,6 @@ The analysis assumed steady, two-dimensional, inviscid flow with a calorically p
 
 ## References
 
-J. D. Schmisseur and D. V. Gaitonde, “Numerical Simulation of Mach Reflection in Steady Flows,” *Shock Waves*, vol. 21, pp. 499–509, 2011.
+J. D. Schmisseur and D. V. Gaitonde, “Numerical Simulation of Mach Reflection in Steady Flows,” *Shock Waves*, vol. 21, pp. 499–509, 2011. [DOI 10.1007/s00193-011-0335-x](https://doi.org/10.1007/s00193-011-0335-x).
 
 D. V. Gaitonde, “Progress in Shock Wave/Boundary Layer Interactions,” *Progress in Aerospace Sciences*, vol. 72, pp. 80–99, 2015.

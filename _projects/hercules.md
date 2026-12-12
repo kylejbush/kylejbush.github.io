@@ -5,32 +5,35 @@ status: "Ongoing"
 role: "Interplanetary Trajectory Lead"
 organization: "University of Tennessee Senior Design"
 disciplines: ["Mission design","Orbital mechanics"]
-description: "Outbound trajectory development and preliminary return analysis for a conceptual robotic Titan sample-return mission."
+description: "I lead trajectory design for a five-person team. Our preliminary outbound model reaches Titan in about five years using an unpowered Jupiter gravity assist."
 tools: ["NASA GMAT","Python / SciPy","JPL SPICE","Multi-body propagation"]
 order: 10
+card_cover: /assets/images/hercules/outbound.svg
+card_cover_alt: "Preliminary outbound sequence from Earth via Jupiter to Titan, not to scale."
+tools_heading: "Tools & Technical Skills"
+highlights:
+  - {value: "≈5", unit: "years", label: "Preliminary outbound flight time"}
+  - {value: "≈90.7", unit: "km²/s²", label: "Modeled launch C3"}
+  - {value: "0", unit: "km/s", label: "Jupiter propulsive maneuver"}
 cover: ""
 cover_alt: ""
 gallery: []
 documents: []
 ---
-## Overview
-HERCULES is a conceptual robotic mission to collect samples from Titan, Saturn's largest moon, and return them to Earth. I am the sole team member responsible for interplanetary trajectory design on a five-person multidisciplinary senior design team.
+## Project Overview
 
-## My responsibilities
-My scope covers Earth-to-Titan and Titan-to-Earth trajectory development, with substantially more work completed on the outbound leg. I evaluate Earth departure, an unpowered Jupiter gravity assist, Titan arrival targeting, launch vehicle selection, and mission architecture trades.
+HERCULES is a senior design study of a robotic mission to collect samples from Titan, Saturn’s largest moon, and return them to Earth.
 
-The original GMAT script came from another team member's individual senior design project. I subsequently assumed responsibility for developing, modifying, analyzing, and verifying the interplanetary trajectory. Other team members own detailed entry, descent, and landing, thermal analysis, and other spacecraft subsystems.
+## My Responsibilities
 
-## Technical methodology
-- Model and optimize interplanetary trajectories in NASA GMAT.
-- Evaluate multi-body gravitational propagation, force-model choices, and trajectory sensitivity.
-- Analyze planetary ephemerides and reference frames.
-- Cross-check propagation with an independent Python/SciPy numerical model using JPL SPICE ephemerides.
-- Develop a preliminary Earth-return trajectory alongside the outbound analysis.
+I am responsible for both interplanetary legs. I evaluate Earth departure, the Jupiter flyby, and Titan arrival targeting. I also contribute to launch vehicle selection and mission architecture trades. My teammates handle entry, descent, landing, thermal analysis, and other spacecraft subsystems.
 
-AI-assisted computational development supports these analyses. My engineering work includes model interpretation, technical decisions, trajectory analysis, and numerical verification.
+## Engineering Approach
 
-## Preliminary results and current status
-The preliminary outbound model achieves approximately **five years of flight time** using a ballistic Jupiter gravity assist, with a modeled Earth departure characteristic energy of approximately **90.7 km²/s²**.
+I extended a GMAT script that a teammate developed for an earlier individual project. I use GMAT to refine encounter conditions and assess how changes in the gravitational force model affect the trajectory.
 
-The mission remains ongoing. These are preliminary modeled results, not a completed or fully verified mission design. Return trajectory development is less mature than the outbound analysis.
+I compare GMAT propagation with a separate Python/SciPy model using JPL SPICE ephemerides. This work includes checking reference frames and evaluating trajectory sensitivity. I use AI assistance for computational development and make the modeling decisions and interpret the comparisons.
+
+## Current Status
+
+I’m refining the outbound trajectory and checking its numerical consistency. The Titan-to-Earth return is at an earlier stage. The figures above describe the preliminary outbound model only.

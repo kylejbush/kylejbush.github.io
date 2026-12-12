@@ -137,3 +137,21 @@ body:has(.image-lightbox[open]){overflow:hidden}
 .project-cad-grid .engineering-figure{margin:0;min-width:0}
 .project-cad-grid .engineering-figure img{display:block;width:100%;height:auto;object-fit:contain}
 @media(max-width:700px){.project-cad-grid{grid-template-columns:1fr;gap:1.25rem}}
+
+/* Selected work on the homepage */
+.featured{padding-block:clamp(2.5rem,5vw,4.5rem) 0}
+.featured>h2{margin:0 0 1.5rem}
+.featured .project-grid{padding-bottom:1.6rem}
+.featured h3{font-size:clamp(1.3rem,2vw,1.6rem);line-height:1.25;margin:0 0 .8rem}
+.featured .card-content{padding:clamp(1.2rem,2.4vw,1.8rem)}
+.featured .card-meta{margin-bottom:.8rem}
+.featured .card-media{aspect-ratio:2/1}
+.featured .card-image{object-fit:cover}
+.featured .card-image[src$=".svg"]{object-fit:contain;background:#eaf2f4}
+.featured .card-credit{padding-inline:1.2rem}
+.featured-more{text-align:center;border-bottom:1px solid var(--line)}
+.featured-more .back-link{margin-bottom:2.5rem}
+.project-body .engineering-figure .lightbox-trigger{padding-top:2.6rem}
+.project-body .engineering-figure .lightbox-trigger::after{top:.2rem;right:.25rem}
+
+@media(max-width:560px){.project-highlights dd strong{font-size:clamp(1rem,4.2vw,1.35rem);overflow-wrap:anywhere}}

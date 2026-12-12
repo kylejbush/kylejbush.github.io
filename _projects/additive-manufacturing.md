@@ -5,7 +5,7 @@ status: "Completed"
 role: "Undergraduate Researcher"
 organization: "University of Tennessee — Institute for Advanced Materials and Manufacturing"
 disciplines: ["Materials research","Experimental testing"]
-description: "Experimental investigation of alternative adhesive formulations for direct ink writing through materials preparation, thermal characterization, and mechanical testing."
+description: "I prepared resin samples, fabricated dogbone specimens, and performed mechanical testing for direct ink writing research."
 tools: ["Fused deposition modeling","Stereolithography","Digital light processing","Direct ink writing","Resin sample preparation","Mechanical testing","Fusion 360","PreForm","Ultimaker Cura"]
 tools_heading: "Tools & Technical Skills"
 order: 70
@@ -24,24 +24,11 @@ As an undergraduate researcher at the University of Tennessee's Institute for Ad
 
 - Collaborated with a graduate researcher to design and conduct experimental materials tests.
 - Prepared and cured resin samples using laboratory equipment, including a vacuum chamber.
-- Performed differential scanning calorimetry (DSC) and cure kinetics analysis.
 - Designed, fabricated, and mechanically tested dogbone specimens.
 - Operated FDM, SLA, DLP, and DIW additive manufacturing equipment.
 
-## Engineering Approach
+## Experimental Work
 
-### Materials Preparation and Characterization
+I prepared and cured resin samples using a vacuum chamber and fabricated dogbone specimens for mechanical testing. The broader research effort examined how alternative adhesive formulations cured and how the resulting specimens behaved under load.
 
-The experimental work involved preparing resin samples and investigating their curing behavior. Differential scanning calorimetry and cure kinetics analysis were used as part of the thermal characterization process.
-
-### Specimen Fabrication and Mechanical Testing
-
-Dogbone specimens were designed and fabricated for mechanical testing. This work connected materials preparation and processing with the evaluation of mechanical behavior.
-
-### Additive Manufacturing
-
-In addition to direct ink writing, I worked directly with fused deposition modeling (FDM), stereolithography (SLA), and digital light processing (DLP) equipment. Fusion 360, PreForm, and Ultimaker Cura supported the design and fabrication workflows.
-
-## Results and Outcomes
-
-The research contributed experimental materials preparation, characterization, and mechanical testing to the investigation of alternative adhesive formulations for direct ink writing. My work covered multiple stages of the experimental process, from resin sample preparation and curing through specimen fabrication and testing.
+I used Fusion 360, PreForm, and Ultimaker Cura for design and fabrication. Alongside direct ink writing, I operated fused deposition modeling (FDM), stereolithography (SLA), and digital light processing (DLP) equipment.
