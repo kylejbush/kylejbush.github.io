@@ -17,26 +17,10 @@ defaults:
     values:
       layout: engineering-project
 exclude:
-  - README.md
-  - templates
-  - scripts
-  - docs
-  - test
-  - vendor
-  - node_modules
   - Gemfile
   - Gemfile.lock
-  - Rakefile
-  - minimal-mistakes-jekyll.gemspec
-  - package.json
-  - package-lock.json
-  - CHANGELOG.md
   - LICENSE
-  - staticman.yml
-  - screenshot.png
-  - screenshot-layouts.png
-  - assets/css/main.scss
-  - assets/css/custom.scss
-  - assets/js
+  - vendor
+  - node_modules
 kramdown:
   input: GFM
