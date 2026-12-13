@@ -32,6 +32,7 @@
     caption.textContent = item.caption || '';
     original.href = item.src; count.textContent = (index + 1) + ' / ' + items.length;
     prev.disabled = next.disabled = items.length < 2;
+    if (typeof window.portfolioAnalytics === 'function') window.portfolioAnalytics('figure_view', {figure_path: new URL(item.src).pathname});
   }
   items.forEach((item,i) => {
     item.link.classList.add('lightbox-trigger');

@@ -166,3 +166,15 @@ body:has(.image-lightbox[open]){overflow:hidden}
 .engineering-figure img[src$="pressure-deflection.webp"]{aspect-ratio:auto 624/592}
 .engineering-figure img[src$="shock-angle.webp"]{aspect-ratio:auto 527/480}
 .engineering-figure img[src*="/hypersonic-vehicle-design/"]{aspect-ratio:auto 4/3}
+
+/* Optional analytics preferences: no blocking overlay or tracking before consent. */
+.analytics-settings{padding-block:.6rem 1rem;text-align:center;color:var(--muted);font-size:.85rem}
+.analytics-settings button{background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.analytics-notice[hidden],.analytics-settings button[hidden]{display:none!important}
+.analytics-notice{position:fixed;z-index:30;right:1rem;bottom:1rem;width:min(440px,calc(100% - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;padding:1.15rem 1.25rem;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 26px #142b4026;font-size:.875rem;line-height:1.5}
+.analytics-notice h2{font-size:1.1rem;letter-spacing:0;margin:0 0 .65rem}
+.analytics-notice p{margin:0 0 .75rem}
+.analytics-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.analytics-actions button{flex:1 1 140px;padding:.65rem .7rem;border:1px solid var(--accent);border-radius:3px;background:white;color:var(--accent);font:inherit;font-weight:600;cursor:pointer}
+.analytics-actions button:hover{background:#eaf2f4}
+.analytics-notice button:focus-visible,.analytics-settings button:focus-visible{outline:3px solid #b56518;outline-offset:3px}

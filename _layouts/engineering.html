@@ -39,4 +39,12 @@
 {% unless page.url == '/' or page.url == '/index.html' %}
 <footer class="site-footer"><div class="wrap footer-inner"><p>{{ profile.name | escape }}<br><span>{{ profile.discipline | escape }} · {{ profile.location | escape }}</span></p><a href="mailto:{{ profile.email | escape }}">{{ profile.email | escape }}</a></div></footer>
 {% endunless %}
+<div class="wrap analytics-settings"><button type="button" id="analytics-settings" hidden>Privacy &amp; analytics</button><noscript><p>Optional Google Analytics is disabled when JavaScript is off.</p></noscript></div>
+<section class="analytics-notice" id="analytics-notice" aria-labelledby="analytics-title" hidden>
+<h2 id="analytics-title">Optional website analytics</h2>
+<p>This portfolio uses Google Analytics, with your permission, to measure visits, approximate location, page engagement, and interactions with documents and figures. Google uses cookies and similar technologies to process usage and device information. Analytics is not used for advertising.</p>
+<p>Choose whether to allow analytics. Either choice lets you use the entire site. You can change your preference at any time using Privacy &amp; analytics at the bottom of any page. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a>.</p>
+<div class="analytics-actions"><button type="button" id="analytics-accept">Allow analytics</button><button type="button" id="analytics-decline">Decline analytics</button></div>
+</section>
+<script defer src="{{ '/assets/scripts/portfolio-analytics.js' | relative_url }}"></script>
 </body></html>
