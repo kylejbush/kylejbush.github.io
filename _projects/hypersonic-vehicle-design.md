@@ -6,7 +6,7 @@ role: "Individual Course Project"
 organization: "University of Tennessee — AE 351"
 disciplines: ["Compressible flow","Propulsion","Aerodynamics"]
 description: "Computational study of propulsion and aerodynamic tradeoffs in a conceptual hypersonic vehicle."
-tools: ["MATLAB","Compressible flow","Hypersonic aerodynamics","Propulsion analysis","Numerical methods","Parametric studies","Force-balance analysis","Technical visualization","Technical documentation"]
+tools: ["MATLAB","Compressible flow","Hypersonic aerodynamics","Propulsion analysis","Numerical methods","Parametric studies","Force-balance analysis"]
 tools_heading: "Tools & Technical Skills"
 order: 30
 cover: ""
@@ -35,53 +35,53 @@ documents: []
 ---
 ## Project Overview
 
-This individual AE 351 Compressible Flow course project investigated the relationship between propulsion performance, aerodynamic drag, and vehicle geometry in conceptual hypersonic flight. The assignment used a hypothetical high-speed delivery mission to explore integrated engineering design.
-
-The study compared three prescribed propulsion configurations using simplified models of compressible flow, hypersonic aerodynamics, structural weight, and steady flight. MATLAB was used to perform the numerical analysis and communicate the results.
+For my AE 351 Compressible Flow course project, I evaluated three conceptual hypersonic vehicle configurations using MATLAB. The project combined compressible flow theory, propulsion analysis, hypersonic aerodynamics, and structural weight estimation.
 
 ## My Contributions
 
-- Used MATLAB to integrate propulsion, aerodynamic, and structural weight calculations.
-- Evaluated three conceptual configurations within the prescribed assignment constraints.
-- Conducted a parametric study of the sensitivity of modeled performance to vehicle geometry.
-- Evaluated horizontal and vertical force balance.
-- Generated technical figures and comparative performance tables, and prepared an eight-page engineering report.
+- Developed a MATLAB model integrating propulsion and aerodynamic calculations.
+- Compared three conceptual vehicle configurations.
+- Conducted a parametric study of vehicle geometry.
+- Evaluated steady-flight force balance.
+- Estimated structural weight using a simplified model.
 
 ## Engineering Approach
 
 ### Propulsion Analysis
 
-The propulsion analysis applied compressible flow theory and isentropic nozzle relations to the candidate configurations provided in the assignment. MATLAB numerical methods supported the calculation of propulsion performance under the prescribed assumptions.
+I applied compressible flow theory and isentropic nozzle relations to evaluate the propulsion configurations specified in the assignment.
 
 ### Aerodynamic Analysis
 
-The aerodynamic model used simplified hypersonic flow theory to estimate surface pressure loading and aerodynamic forces. Propulsion and aerodynamic results were compared within a common computational framework rather than evaluated independently.
+I used simplified hypersonic aerodynamic theory to estimate surface pressure distributions and aerodynamic forces.
 
 {% include engineering-figure.html id="drag-thrust" %}
 
 ### Geometry and Sensitivity Study
 
-A simplified structural model provided weight estimates for the configurations. A parametric study was conducted to investigate the sensitivity of modeled performance to vehicle geometry and to document the associated engineering tradeoffs.
+I conducted a parametric study to examine the relationship between vehicle geometry and modeled performance.
 
 {% include engineering-figure.html id="geometry-sensitivity" %}
 
 ### Force-Balance Analysis
 
-The study also evaluated the vertical force contributions from aerodynamic lift and thrust against estimated structural weight. The resulting curves and force-balance markers illustrate the scope of the steady-flight analysis.
+I evaluated horizontal and vertical force balance using the estimated aerodynamic forces, thrust, and vehicle weight.
 
 {% include engineering-figure.html id="force-balance" %}
 
 ## Results and Outcomes
 
-The comparative study demonstrated the importance of considering propulsion, aerodynamics, and geometry together during conceptual engineering analysis. The results were summarized using MATLAB-generated figures and tables, including the comparative cruise Mach numbers shown below.
+The computational model allowed me to compare the three configurations and examine the relationships between propulsion, aerodynamics, and vehicle geometry.
+
+The results were presented through comparative performance tables and MATLAB figures.
 
 {% include engineering-figure.html id="cruise-comparison" %}
 
-The completed project integrated multiple engineering disciplines into a computational model and documented the analysis, assumptions, trade studies, and results in a technical report.
-
 ## Modeling Assumptions
 
-The models assumed steady, inviscid flow and calorically perfect gases, with simplified structural weight estimation and prescribed atmospheric conditions. Aerodynamic heating, real-gas effects, and detailed structural behavior were outside the scope of the study. The force-balance analysis addressed translational forces rather than full aerodynamic trim or stability.
+The analysis assumed steady, inviscid flow and calorically perfect gases. Aerodynamic heating, real-gas effects, and detailed structural behavior were not modeled.
+
+The force-balance analysis considered translational equilibrium rather than rotational equilibrium or aerodynamic stability.
 
 ## Reference
 
