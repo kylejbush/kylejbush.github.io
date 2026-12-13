@@ -1,5 +1,5 @@
 ---
-title: "HERCULES — Titan Sample-Return Mission"
+title: "HERCULES — Conceptual Titan Sample-Return Mission"
 period: "Fall 2026–Present"
 status: "Ongoing"
 role: "Interplanetary Trajectory Lead"
