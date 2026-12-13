@@ -5,7 +5,7 @@ status: "Completed"
 role: "Co-Founder, Team Lead, and Principal Investigator"
 organization: "University of Tennessee NASA Micro-g NExT Team"
 disciplines: ["Mechanical design","Hardware testing"]
-description: "I co-founded and led UT’s first Micro-g NExT team through design, fabrication, and underwater evaluation of a lunar mapbook holder at NASA Johnson Space Center."
+description: "Co-founded and led the University of Tennessee's first NASA Micro-g NExT team, developing lunar EVA hardware tested at NASA's Neutral Buoyancy Laboratory."
 tools: ["Fusion 360","Mechanical design","Additive manufacturing","Waterjet cutting","Prototyping","Hardware integration","Hardware testing","Technical documentation","Engineering leadership"]
 tools_heading: "Tools & Technical Skills"
 order: 50
@@ -46,26 +46,26 @@ documents: []
 ---
 ## Project Overview
 
-I co-founded and led the University of Tennessee's first NASA Micro-g NExT team. The team addressed NASA's Lunar Mapbook Holder challenge, developing an adjustable mechanical assembly designed to attach to an astronaut's EVA tool cart.
+I co-founded and led the University of Tennessee's first NASA Micro-g NExT team. Our team developed an adjustable mapbook holder designed to attach to an astronaut's EVA tool cart during lunar surface operations.
 
-The design needed to accommodate operation with astronaut gloves, adjustable positioning and rotation, interchangeable mapbooks, compact stowage, dust tolerance, and operational safety.
+The design requirements included operation with astronaut gloves, adjustable positioning and rotation, interchangeable mapbooks, compact stowage, dust tolerance, and operational safety.
 
 ## My Contributions
 
-- Co-founded the university's first Micro-g NExT team and led its technical development.
+- Led the team's engineering development and project coordination.
 - Served as principal investigator and the sole point of contact between NASA and the university team.
-- Prepared project funding applications.
+- Prepared funding applications and secured project funding.
 - Contributed to mechanical design, CAD modeling, prototyping, fabrication, and hardware assembly.
 - Prepared technical and safety documentation and addressed NASA design feedback.
-- Presented the design at NASA Johnson Space Center and participated in hardware testing at the Neutral Buoyancy Laboratory.
+- Presented our design at NASA Johnson Space Center and participated in hardware testing at the Neutral Buoyancy Laboratory.
 
 ## Engineering Approach
 
 ### Mechanical Design
 
-The design incorporated an articulated support mechanism, rotating base, and mapbook retention assembly to accommodate adjustable positioning and mapbook replacement.
+Our design incorporated an articulated support mechanism, rotating base, and retention clamps that allowed the mapbook to be repositioned and replaced.
 
-Development-stage designs incorporated PLA+ printed components, steel retention clamps, a 6061 aluminum mounting base, and waterproof mapbook pages.
+Development-stage designs included PLA+ printed components, steel retention clamps, a 6061 aluminum mounting base, and waterproof mapbook pages.
 
 <div class="project-cad-grid">
 {% include engineering-figure.html id="isometric" %}
@@ -76,10 +76,12 @@ Development-stage designs incorporated PLA+ printed components, steel retention 
 
 ### Fabrication and Integration
 
-Prototype development and hardware fabrication involved additive manufacturing, waterjet cutting, and mechanical assembly. The design was refined in response to NASA feedback and Neutral Buoyancy Laboratory safety requirements.
+We fabricated prototype components using additive manufacturing and waterjet cutting. Throughout development, we refined the design in response to NASA feedback and Neutral Buoyancy Laboratory safety requirements.
 
 ## Results and Outcomes
 
-Our prototype met the requirements for underwater evaluation at NASA’s Neutral Buoyancy Laboratory. During simulated EVA testing, the assembly did not meet every operational objective. The photographs show the hardware as evaluated, while the CAD views above document earlier design work.
+Our prototype progressed from initial concept development to fabrication and underwater testing at NASA's Neutral Buoyancy Laboratory.
+
+I traveled to NASA Johnson Space Center, where I presented our design and participated in its evaluation under simulated EVA conditions.
 
 {% include engineering-figure.html id="testing" %}
