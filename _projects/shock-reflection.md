@@ -5,8 +5,8 @@ status: "Completed"
 role: "Individual Course Project"
 organization: "University of Tennessee — AE 351"
 disciplines: ["Aerodynamics","Numerical analysis"]
-description: "I computed regular and Mach reflection boundaries in MATLAB and compared shock polars with published research."
-tools: ["MATLAB","Compressible flow","Oblique shock theory","Shock polar analysis","Numerical root-finding","Numerical optimization","Technical visualization","Literature comparison"]
+description: "Numerical analysis of regular and Mach shock reflections using MATLAB and compressible flow theory."
+tools: ["MATLAB","Compressible flow","Oblique shock theory","Shock polar analysis","Numerical root-finding","Numerical optimization"]
 tools_heading: "Tools & Technical Skills"
 order: 40
 cover: ""
@@ -27,37 +27,34 @@ documents: []
 ---
 ## Project Overview
 
-This project investigated the conditions governing regular and Mach shock reflections in supersonic flow. The objective was to develop a computational approach for determining the von Neumann and detachment conditions that define the boundaries of the dual-solution domain.
+For my AE 351 Compressible Flow course project, I investigated regular and Mach shock reflections in supersonic flow. The objective was to determine the von Neumann and detachment conditions that define the boundaries of the dual-solution domain.
 
-The analysis was based on published research by J. D. Schmisseur and D. V. Gaitonde on Mach reflection in steady flows.
+I compared my computational results with published research on Mach reflection in steady flows.
 
 ## My Contributions
 
-- Applied compressible flow theory to systems of incident and reflected oblique shocks.
-- Used MATLAB to implement iterative numerical methods for determining shock reflection boundaries.
+- Applied oblique shock relations to incident and reflected shocks.
+- Implemented iterative numerical methods in MATLAB to determine shock reflection boundaries.
 - Generated pressure-deflection diagrams and shock-angle curves.
-- Compared computational results with reference figures from published research.
-- Evaluated the dual-solution domain for a specified freestream Mach number.
+- Compared computational results with published research.
 
 ## Engineering Approach
 
 ### Analytical Model
 
-The analysis used standard oblique shock relations to calculate flow deflection, pressure ratios, and downstream Mach numbers across incident and reflected shocks.
+I used oblique shock relations to calculate flow deflection, pressure ratios, and downstream Mach numbers across incident and reflected shocks.
 
-The von Neumann and detachment conditions were used to identify the boundaries of the region in which both regular and Mach reflections are possible.
+The von Neumann and detachment conditions define the boundaries of the region in which both regular and Mach reflections are theoretically possible.
 
-### Numerical Implementation
+### Numerical Analysis
 
-MATLAB was used for numerical root-finding, constrained searches, evaluation of shock relations, and generation of technical figures.
+I used MATLAB to perform numerical root-finding and constrained searches while checking for physically admissible solutions.
 
-The computational model incorporated checks for physically admissible solutions and evaluated the variation of shock reflection boundaries with freestream Mach number.
+The analysis evaluated how the reflection boundaries varied with freestream Mach number.
 
 ### Comparison with Published Research
 
-Pressure-deflection diagrams and shock-angle curves were generated for comparison with reference figures from the published research.
-
-The resulting plots reproduced the general trends presented in the reference material, including the increasing width of the dual-solution domain with Mach number.
+I generated pressure-deflection diagrams and shock-angle curves for comparison with published results. The computed curves reproduced the general trends in the reference material, including the increasing width of the dual-solution domain with Mach number over the range investigated.
 
 {% include engineering-figure.html id="polar" %}
 
@@ -65,16 +62,16 @@ The resulting plots reproduced the general trends presented in the reference mat
 
 ## Results and Outcomes
 
-At a freestream Mach number of 6, the analysis predicted the following shock reflection boundaries, as reported in the original course project:
+At a freestream Mach number of 6, the computational model predicted the following reflection boundaries:
 
-| Parameter | Reported result |
-| --- | --- |
+| Parameter | Computed Result |
+|---|---:|
 | Freestream Mach number | 6 |
 | von Neumann shock angle | 28.95° |
 | Detachment shock angle | 39.46° |
 | Dual-solution domain width | 10.51° |
 
-The difference between the two limiting shock angles was 10.51° at Mach 6. The pressure-deflection diagram illustrates Mach 5, and the plotted Mach sweep ends at 5. The table reports a separate Mach 6 calculation from the course project.
+The pressure-deflection diagram corresponds to Mach 5, while the table presents results from a separate Mach 6 calculation.
 
 ## Modeling Assumptions
 
