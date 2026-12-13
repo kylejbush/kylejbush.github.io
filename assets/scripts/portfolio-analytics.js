@@ -25,7 +25,7 @@
       }
     }
   }
-  function start() {
+  function startTag() {
     if (enabled || navigator.globalPrivacyControl === true) return;
     enabled = true;
     window['ga-disable-' + id] = false;
@@ -51,14 +51,36 @@
     const tag = document.createElement('script');
     tag.async = true;
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    tag.addEventListener('error', analyticsUnavailable);
     document.head.appendChild(tag);
+  }
+  function analyticsUnavailable() {
+    enabled = false;
+    loaded = false;
+    window['ga-disable-' + id] = true;
+    settings.textContent = 'Privacy & analytics (unavailable)';
+  }
+  function start() {
+    try { startTag(); } catch (error) {
+      analyticsUnavailable();
+      console.warn('Portfolio analytics could not start:', error);
+    }
+  }
+  function respectPrivacySignal() {
+    store('decline');
+    enabled = false;
+    window['ga-disable-' + id] = true;
+    accept.disabled = true;
+    accept.title = 'Your browser requests that tracking be disabled.';
+    accept.textContent = 'Analytics blocked by browser';
+    try { clearCookies(); } catch (_) {}
   }
   window.portfolioAnalytics = function (event, params) {
     if (enabled && typeof window.gtag === 'function') window.gtag('event', event, params || {});
   };
   function hideNotice() {
     notice.hidden = true;
-    settings.focus({preventScroll: true});
+    try { settings.focus({preventScroll: true}); } catch (_) {}
   }
   settings.hidden = false;
   settings.addEventListener('click', () => {
@@ -66,25 +88,25 @@
     if (!notice.hidden) (accept.disabled ? decline : accept).focus({preventScroll: true});
   });
   accept.addEventListener('click', () => {
-    if (navigator.globalPrivacyControl === true) return;
+    if (navigator.globalPrivacyControl === true) {
+      respectPrivacySignal();
+      hideNotice();
+      return;
+    }
     store('allow');
-    start();
     hideNotice();
+    start();
   });
   decline.addEventListener('click', () => {
     store('decline');
     enabled = false;
     window['ga-disable-' + id] = true;
-    clearCookies();
     hideNotice();
+    try { clearCookies(); } catch (_) {}
     if (loaded) location.reload();
   });
   if (navigator.globalPrivacyControl === true) {
-    store('decline');
-    accept.disabled = true;
-    accept.title = 'Your browser requests that tracking be disabled.';
-    window['ga-disable-' + id] = true;
-    clearCookies();
+    respectPrivacySignal();
   } else if (choice === 'allow') {
     start();
   } else if (choice !== 'decline') {
