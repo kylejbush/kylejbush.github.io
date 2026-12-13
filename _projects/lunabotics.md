@@ -22,16 +22,31 @@ documents: []
 ---
 ## Project Overview
 
-As a member of the University of Tennessee's NASA Lunabotics team, I contributed to the development of a robot designed to collect and transport simulated lunar regolith.
+The University of Tennessee's NASA Lunabotics team developed a robotic prototype designed to collect and transport simulated lunar regolith. The competition required the team to address mechanical design, mobility, excavation, and material handling within a single robotic system.
+
+I worked on the mechanical design team while also supporting project funding and administration.
 
 ## My Contributions
 
-- Assisted with mechanical design and CAD modeling of the regolith scoop using Fusion 360.
-- Supported funding applications and financial administration.
-- Contributed to technical reporting and team administration.
+- Assisted with the mechanical design of the regolith-handling mechanism.
+- Developed CAD models using Fusion 360.
+- Prepared project funding requests and supported financial administration.
+- Contributed to project reporting and team operations.
 
-## Completed Hardware
+## Engineering Approach
 
-The regolith-handling mechanism was integrated into the team's completed robotic prototype.
+### Mechanical Design
+
+My mechanical design work focused on the scoop mechanism used to handle simulated lunar regolith. I contributed to the development of the mechanism using Fusion 360 as part of the larger mechanical design team.
+
+### Project Administration
+
+Alongside my mechanical design responsibilities, I prepared funding requests, helped manage project finances, and contributed to team reports. This work supported the team's ongoing engineering and hardware development activities.
+
+## Results and Outcomes
+
+The team developed a physical robotic prototype incorporating the regolith-handling mechanism.
+
+The project provided experience in collaborative mechanical design and the financial and administrative responsibilities associated with a university engineering team.
 
 {% include engineering-figure.html id="team" %}
