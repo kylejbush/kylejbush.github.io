@@ -11,8 +11,8 @@ tools_heading: "Tools & Technical Skills"
 order: 40
 cover: ""
 cover_alt: ""
-card_cover: "/assets/images/shock-reflection/shock-angle.webp"
-card_cover_alt: "MATLAB plot of von Neumann and detachment shock angles as functions of freestream Mach number."
+card_cover: "/assets/images/shock-reflection/pressure-deflection.webp"
+card_cover_alt: "Pressure-deflection diagram at Mach 5 showing incident and reflected shock polars and reflection boundaries."
 figures:
   - id: polar
     path: "/assets/images/shock-reflection/pressure-deflection.webp"
