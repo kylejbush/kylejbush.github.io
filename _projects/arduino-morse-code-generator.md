@@ -26,7 +26,7 @@ documents: []
 ---
 ## Project Overview
 
-For my ECE 301 course project, I adapted an existing random Morse code generator design to operate using only components available in the ELEGOO UNO R3 Super Starter Kit.
+For my ECE 301 course project, I adapted the random Morse code generator design described by Glen Popiel in *Arduino for Ham Radio* to operate using only components available in the ELEGOO UNO R3 Super Starter Kit.
 
 The device generates random Morse code characters at an adjustable transmission speed while displaying the corresponding characters on an LCD.
 
@@ -72,6 +72,8 @@ The project was completed using only components from the approximately $60 start
 
 Testing identified a limitation associated with using a single potentiometer to control both transmission speed and LCD contrast. Independent potentiometers were identified as a potential improvement.
 
-## Reference
+## References
 
-Glen Popiel (KW5GP), *Arduino for Ham Radio*, ARRL, 2014. The original circuit and software served as the basis for my modifications. I also referenced the [Arduino LCD documentation](https://docs.arduino.cc/learn/electronics/lcd-displays/) when adapting the circuit.
+G. Popiel (KW5GP), *Arduino for Ham Radio*, ARRL, 2014.
+
+Arduino, “Liquid Crystal Displays (LCD) with Arduino,” *Arduino Documentation*, November 18, 2021. [Arduino LCD documentation](https://docs.arduino.cc/learn/electronics/lcd-displays/).
