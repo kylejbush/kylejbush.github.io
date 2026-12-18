@@ -19,7 +19,7 @@ card_cover_license_url: "https://www.jpl.nasa.gov/jpl-image-use-policy/"
 tools_heading: "Tools & Technical Skills"
 highlights:
   - {value: "55,831", unit: "date pairs", label: "Primary launch opportunity survey"}
-  - {value: "9/11", unit: "candidates", label: "Passed native GMAT verification gates"}
+  - {value: "9", unit: "candidates", label: "Passed native GMAT verification gates"}
   - {value: "454", unit: "m/s", label: "Lower Titan inertial arrival speed vs. reference"}
 cover: ""
 cover_alt: ""
