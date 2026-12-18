@@ -27,11 +27,11 @@ figures:
   - id: launch-energy-map
     path: "/assets/images/hercules/launch-energy-map.webp"
     alt: "Earth departure C3 opportunity map versus Earth departure date and Titan arrival date, with native GMAT accepted cases marked."
-    caption: "Preliminary Lambert screening of Earth departure C3. Markers identify accepted native GMAT solutions; the map shows one specific Jupiter/Saturn trajectory branch, not the entire solution space."
+    caption: "Preliminary Lambert screening of Earth departure C3 across candidate departure and arrival dates. Markers identify accepted native GMAT solutions."
   - id: titan-speed-map
     path: "/assets/images/hercules/titan-speed-map.webp"
     alt: "Titan inertial interface speed opportunity map versus Earth departure date and Titan arrival date, with native GMAT accepted cases marked."
-    caption: "Preliminary Lambert screening of Titan inertial interface speed for the same trajectory branch. Fine arrival-date sampling exposes variations that a coarser survey can miss."
+    caption: "Preliminary Lambert screening of Titan inertial interface speed across the same departure and arrival dates. Fine arrival-date sampling exposes variations that a coarser survey can miss."
   - id: fixed-arrival-energy
     path: "/assets/images/hercules/fixed-arrival-energy.webp"
     alt: "Earth departure C3 versus departure date for two fixed Titan arrival epochs, comparing Lambert screening estimates with native GMAT results."
