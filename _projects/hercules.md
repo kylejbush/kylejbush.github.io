@@ -20,7 +20,7 @@ tools_heading: "Tools & Technical Skills"
 highlights:
   - {value: "55,831", unit: "date pairs", label: "Primary launch opportunity survey"}
   - {value: "9", unit: "candidates", label: "Passed native GMAT verification gates"}
-  - {value: "454", unit: "m/s", label: "Lower Titan inertial arrival speed vs. reference"}
+  - {value: "454", unit: "m/s", label: "Reduction in Titan inertial arrival speed"}
 cover: ""
 cover_alt: ""
 figures:
@@ -38,21 +38,21 @@ figures:
     caption: "Launch-energy sensitivity at two fixed Titan arrival epochs. Open circles represent preliminary Lambert estimates; diamonds show native GMAT results."
   - id: verified-trades
     path: "/assets/images/hercules/verified-trades.webp"
-    alt: "Comparison of the reference and accepted trajectory cases showing launch and arrival dates, flight duration, C3, Titan inertial speed, and Saturn excess speed."
-    caption: "Selected native GMAT comparison cases, including the earlier reference. Case 103 balances flight time, launch energy, and Titan arrival speed for the provisional direct-entry design."
+    alt: "Comparison of the team's earlier trajectory and accepted trajectory cases showing launch and arrival dates, flight duration, C3, Titan inertial speed, and Saturn excess speed."
+    caption: "Selected native GMAT comparison cases, including the team's earlier outbound trajectory. Case 103 balances flight time, launch energy, and Titan arrival speed for the provisional direct-entry design."
 gallery:
   - path: "/assets/images/hercules/heliocentric.webp"
-    alt: "GMAT Sun-centered view of an earlier Earth–Jupiter–Titan reference trajectory."
-    caption: "Earlier reference trajectory: Sun-centered GMAT visualization."
+    alt: "GMAT Sun-centered view of the team's earlier Earth–Jupiter–Titan trajectory."
+    caption: "Earlier HERCULES trajectory: Sun-centered GMAT visualization."
   - path: "/assets/images/hercules/jupiter-encounter.webp"
     alt: "GMAT Jupiter-centered view of an earlier ballistic gravity-assist trajectory."
-    caption: "Earlier reference trajectory: Jupiter gravity-assist geometry."
+    caption: "Earlier HERCULES trajectory: Jupiter gravity-assist geometry."
   - path: "/assets/images/hercules/saturn-arrival.webp"
     alt: "GMAT Saturn-centered view of an earlier spacecraft arrival trajectory and Titan's orbital path."
-    caption: "Earlier reference trajectory: approach to the Saturn system."
+    caption: "Earlier HERCULES trajectory: approach to the Saturn system."
   - path: "/assets/images/hercules/titan-approach.webp"
     alt: "GMAT Titan-centered view of an earlier spacecraft approach trajectory."
-    caption: "Earlier reference trajectory: Titan-centered approach."
+    caption: "Earlier HERCULES trajectory: Titan-centered approach."
 documents: []
 ---
 ## Project Overview
@@ -93,11 +93,11 @@ AI-assisted programming is used during computational development.
 
 ## Provisional Outbound Trajectory
 
-The opportunity study identified a range of numerically accepted candidates with different flight times, launch energies, and arrival conditions. Case 103 was selected for continued direct-entry development as a balanced alternative to the earlier reference trajectory.
+The opportunity study identified a range of numerically accepted candidates with different flight times, launch energies, and arrival conditions. Case 103 was selected for continued direct-entry development as an improvement on our earlier outbound trajectory.
 
 {% include engineering-figure.html id="verified-trades" %}
 
-Compared with the September 2042 reference, the selected trajectory lowers Titan's inertial interface speed from 5.396 km/s to 4.942 km/s — approximately **454 m/s (8.4%)** — while increasing outbound flight time by about 127 days and departure C3 by 0.216 km²/s². This corresponds to approximately 16% lower co-rotating kinetic energy per unit mass at the modeled entry interface.
+Compared with our earlier trajectory arriving in September 2042, the selected trajectory lowers Titan's inertial interface speed from 5.396 km/s to 4.942 km/s — approximately **454 m/s (8.4%)** — while increasing outbound flight time by about 127 days and departure C3 by 0.216 km²/s². This corresponds to approximately 16% lower co-rotating kinetic energy per unit mass at the modeled entry interface.
 
 | Parameter | Selected preliminary value |
 |---|---|
@@ -121,4 +121,4 @@ The outbound design has a numerically verified provisional trajectory and an est
 
 Preliminary Titan-to-Earth return trajectory work has also been performed. Surface ascent and integrated return architecture remain under development in coordination with the rest of the team.
 
-The GMAT visualizations in the image gallery show an earlier reference configuration; they illustrate mission geometry but do not depict the newly selected case 103.
+The GMAT visualizations in the image gallery show an earlier HERCULES trajectory configuration; they illustrate mission geometry but do not depict the newly selected case 103.
