@@ -97,7 +97,7 @@ The opportunity study identified a range of numerically accepted candidates with
 
 {% include engineering-figure.html id="verified-trades" %}
 
-Compared with the September 2042 reference, the selected trajectory lowers Titan's inertial interface speed from 5.396 km/s to 4.942 km/s — approximately **454 m/s (8.4%)** — while increasing outbound flight time by about 127 days and departure C3 by 0.216 km²/s². This corresponds to approximately 16% lower co-rotating kinetic energy per unit mass at the modeled entry interface, not a direct prediction of atmospheric heating.
+Compared with the September 2042 reference, the selected trajectory lowers Titan's inertial interface speed from 5.396 km/s to 4.942 km/s — approximately **454 m/s (8.4%)** — while increasing outbound flight time by about 127 days and departure C3 by 0.216 km²/s². This corresponds to approximately 16% lower co-rotating kinetic energy per unit mass at the modeled entry interface.
 
 | Parameter | Selected preliminary value |
 |---|---|
@@ -117,7 +117,7 @@ Mission dates use TDB. The selected trajectory was reproduced in native GMAT, in
 
 ## Current Status
 
-The outbound design has a numerically verified provisional trajectory and an established screening and targeting workflow. The selected case is a working mission-design reference, not a demonstrated flight-ready solution. Entry corridor, launch capability, integrated spacecraft mass, and other mission constraints remain subject to further analysis.
+The outbound design has a numerically verified provisional trajectory and an established screening and targeting workflow. Entry corridor, launch capability, integrated spacecraft mass, and other mission constraints remain subject to further analysis.
 
 Preliminary Titan-to-Earth return trajectory work has also been performed. Surface ascent and integrated return architecture remain under development in coordination with the rest of the team.
 
