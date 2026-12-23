@@ -19,7 +19,7 @@ card_cover_license_url: "https://www.jpl.nasa.gov/jpl-image-use-policy/"
 tools_heading: "Tools & Technical Skills"
 highlights:
   - {value: "E–J–T", unit: "5.35 yr · C3 90.9 km²/s²", label: "Earth–Jupiter–Titan baseline (ER40 Case 103)"}
-  - {value: "E–V–E–E–T", unit: "10.16 yr · C3 19.7 km²/s²", label: "Low-energy alternative (Profile D v2)"}
+  - {value: "E–V–E–E–T", unit: "10.16 yr · C3 19.7 km²/s²", label: "Earth–Venus–Earth–Earth–Titan alternative (Profile D v2)"}
 cover: ""
 cover_alt: ""
 figures:
