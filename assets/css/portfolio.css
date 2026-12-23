@@ -111,7 +111,7 @@ body:has(.image-lightbox[open]){overflow:hidden}
 @media(max-width:560px){.portfolio-overview .page-heading{padding-block:2rem 1rem}}
 
 /* Optional project results summary and in-context trajectory figure. */
-.project-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin:0 0 2.5rem;padding:1.5rem;background:var(--wash);border:1px solid var(--line);border-radius:8px}
+.project-highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem;margin:0 0 2.5rem;padding:1.5rem;background:var(--wash);border:1px solid var(--line);border-radius:8px}
 .project-highlights>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:.35rem;min-width:0}
 .project-highlights dt{font-size:.9rem;color:var(--muted);line-height:1.4}
 .project-highlights dd{margin:0;color:var(--ink);font-variant-numeric:tabular-nums}

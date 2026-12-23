@@ -6,7 +6,7 @@ role: "Interplanetary Trajectory Lead"
 organization: "University of Tennessee Senior Design"
 disciplines: ["Mission design","Orbital mechanics"]
 description: "Interplanetary trajectory design, launch opportunity screening, and numerical verification for a conceptual Titan sample-return mission."
-tools: ["NASA GMAT","Python","SciPy","JPL SPICE","Orbital mechanics","Interplanetary trajectory design","Multi-body numerical propagation","Gravity-assist analysis","Trajectory targeting","Numerical verification","Eclipse modeling","Solar radiation pressure analysis","Reference-frame transformations"]
+tools: ["NASA GMAT","Python","SciPy","JPL SPICE","Orbital mechanics","Interplanetary trajectory design","Multi-body numerical propagation","Gravity-assist analysis","Trajectory targeting","Numerical verification","Reference-frame transformations"]
 order: 10
 card_cover: /assets/images/hercules/outbound.svg
 card_cover_alt: "Preliminary outbound sequence from Earth via Jupiter to Titan, not to scale."
@@ -18,9 +18,8 @@ card_cover_license: "JPL image use policy"
 card_cover_license_url: "https://www.jpl.nasa.gov/jpl-image-use-policy/"
 tools_heading: "Tools & Technical Skills"
 highlights:
-  - {value: "55,831", unit: "date pairs", label: "Primary launch opportunity survey"}
-  - {value: "78%", unit: "lower C3", label: "Low-energy E–V–E–E–T option vs. E–J–T"}
-  - {value: "9", unit: "candidates", label: "Passed native GMAT verification gates"}
+  - {value: "E–J–T", unit: "5.35 yr · C3 90.9 km²/s²", label: "Earth–Jupiter–Titan baseline (ER40 Case 103)"}
+  - {value: "E–V–E–E–T", unit: "10.16 yr · C3 19.7 km²/s²", label: "Low-energy alternative (Profile D v2)"}
 cover: ""
 cover_alt: ""
 figures:
@@ -51,14 +50,14 @@ figures:
   - id: architecture-trades
     path: "/assets/images/hercules/hercules-architecture-trades.webp"
     alt: "Four-panel horizontal bar chart comparing launch C3, outbound flight time, Titan rotating entry speed, and entry specific kinetic energy between ER40 Case 103 and Profile D v2."
-    caption: "Side-by-side mission trade-offs between the two frozen outbound trajectories at the 1,270 km Titan atmospheric entry interface."
+    caption: "Side-by-side mission trade-offs between the two outbound trajectories at the 1,270 km Titan atmospheric entry interface."
 gallery:
   - path: "/assets/images/hercules/gmat-er40-case103.webp"
-    alt: "Native GMAT R2026a SunICRF view of the frozen ER40 Case 103 Earth-Jupiter-Titan outbound trajectory at February 2, 2043 Titan arrival."
-    caption: "Frozen ER40 Case 103 (E–J–T): full SunICRF outbound trajectory in NASA GMAT R2026a."
+    alt: "Native GMAT R2026a SunICRF view of the ER40 Case 103 Earth-Jupiter-Titan outbound trajectory at February 2, 2043 Titan arrival."
+    caption: "ER40 Case 103 (E–J–T): full SunICRF outbound trajectory in NASA GMAT R2026a."
   - path: "/assets/images/hercules/gmat-profile-d-v2.webp"
-    alt: "Native GMAT R2026a SunICRF view of the frozen Profile D v2 Earth-Venus-Earth-Earth-Titan outbound trajectory at July 15, 2054 Titan arrival."
-    caption: "Frozen Profile D v2 (E–V–E–E–T): full SunICRF outbound trajectory in NASA GMAT R2026a."
+    alt: "Native GMAT R2026a SunICRF view of the Profile D v2 Earth-Venus-Earth-Earth-Titan outbound trajectory at July 15, 2054 Titan arrival."
+    caption: "Profile D v2 (E–V–E–E–T): full SunICRF outbound trajectory in NASA GMAT R2026a."
   - path: "/assets/images/hercules/jupiter-encounter.webp"
     alt: "GMAT Jupiter-centered view of an earlier ballistic gravity-assist trajectory."
     caption: "Earlier trajectory reference: Jupiter gravity-assist geometry."
@@ -74,14 +73,14 @@ documents: []
 
 HERCULES is a five-person senior design project investigating a conceptual robotic mission to collect samples from Titan, Saturn's largest moon, and return them to Earth.
 
-As the team's sole interplanetary trajectory lead, I am responsible for developing the outbound and return trajectories. Two outbound direct-entry architectures are now frozen and verified in NASA GMAT R2026a: a fast **Earth–Jupiter–Titan (E–J–T)** baseline (**ER40 Case 103**) and a low-energy **Earth–Venus–Earth–Earth–Titan (E–V–E–E–T)** alternative (**Profile D v2**).
+As the team's sole interplanetary trajectory lead, I am responsible for developing the outbound and return trajectories. Two outbound direct-entry trajectories have been developed and verified in NASA GMAT R2026a: a fast **Earth–Jupiter–Titan (E–J–T)** baseline (**ER40 Case 103**) and a low-energy **Earth–Venus–Earth–Earth–Titan (E–V–E–E–T)** alternative (**Profile D v2**).
 
 ## My Responsibilities
 
 - Design and refine interplanetary trajectories using NASA's General Mission Analysis Tool (GMAT).
 - Develop automated trajectory screening, encounter targeting, and numerical verification methods.
-- Evaluate launch energy, gravity-assist geometry, flight time, eclipse duration, and atmospheric entry conditions.
-- Investigate multi-body gravitational force models, solar radiation pressure sensitivity, integration tolerances, and reference-frame transformations.
+- Evaluate launch energy, gravity-assist geometry, flight time, and atmospheric entry conditions.
+- Investigate multi-body gravitational force models, integration tolerances, and reference-frame transformations.
 - Provide verified entry-interface conditions for entry, descent, and landing (EDL) analysis and contribute to mission architecture and launch vehicle trade studies.
 
 ## Earth–Jupiter–Titan Opportunity Study
@@ -102,19 +101,17 @@ The screened opportunities demonstrate how departure timing and arrival timing i
 
 I used native GMAT R2026a targeting and propagation to evaluate 11 production candidates; nine passed the defined numerical and encounter acceptance gates. Across those nine accepted cases, the connected screening estimates differed from native GMAT results by a mean absolute 8.76 m/s in Titan inertial arrival speed and 0.107 km²/s² in departure C3.
 
-My verification work also includes an independent Python/SciPy propagation model using JPL SPICE ephemerides, force-model sensitivity investigations, and integration-tolerance and coordinate-frame checks. Native GMAT is the primary verification environment for the frozen outbound trajectories. Agreement for the selected cases does not establish survey-wide accuracy or flight qualification.
+My verification work also includes an independent Python/SciPy propagation model using JPL SPICE ephemerides, force-model sensitivity investigations, and integration-tolerance and coordinate-frame checks. Native GMAT is the primary verification environment for the outbound trajectories.
 
-AI-assisted programming is used during computational development.
+## Outbound Trajectory Architectures
 
-## Frozen Outbound Architectures
-
-Following the E–J–T opportunity study and a subsequent low-C3 multi-gravity-assist investigation, two outbound Earth-to-Titan trajectories are frozen for preliminary mission integration and entry, descent, and landing analysis.
+Following the E–J–T opportunity study and a subsequent low-C3 multi-gravity-assist investigation, two outbound Earth-to-Titan trajectories have been developed for preliminary mission integration and entry, descent, and landing analysis.
 
 {% include engineering-figure.html id="verified-trades" %}
 
 ### Baseline Reference: ER40 Case 103 (E–J–T)
 
-Compared with the team's earlier trajectory arriving in September 2042, **ER40 Case 103** lowers Titan's inertial interface speed from 5.396 km/s to 4.942 km/s — approximately **454 m/s (8.4%)** — while increasing outbound flight time by about 127 days and departure C3 by 0.216 km²/s². That corresponds to roughly 16% lower co-rotating specific kinetic energy at the modeled entry interface. The frozen baseline uses zero deterministic onboard shaping delta-V, matches the SPICE six-state Titan frame transform to 0.090 mm, and misses the straight-ray Huygens target proxy by 1.711 m.
+Compared with the team's earlier trajectory arriving in September 2042, **ER40 Case 103** lowers Titan's inertial interface speed from 5.396 km/s to 4.942 km/s — approximately **454 m/s (8.4%)** — while increasing outbound flight time by about 127 days and departure C3 by 0.216 km²/s². That corresponds to roughly 16% lower co-rotating specific kinetic energy at the modeled entry interface. It uses zero deterministic onboard shaping delta-V, matches the SPICE six-state Titan frame transform to 0.090 mm, and misses the straight-ray Huygens target proxy by 1.711 m.
 
 ### Low-Energy Alternative: Profile D v2 (E–V–E–E–T)
 
@@ -142,16 +139,14 @@ To investigate options with far lower launch energy, I also developed and verifi
 | First forward-ray miss (Huygens proxy) | 1.711 m | 1.033 m |
 | SPICE frame transform residual | 0.090 mm | 0.226 mm |
 
-### Profile D v2 Verification and Operational Notes
+### Profile D v2 Verification
 
-Profile D v2 upgrades the inner-planet and Saturn-system flyby physics to spherical-harmonic gravity fields (Earth 40×40, Venus 32×32, Titan 5×5, and Saturn 4×0) and completes both native GMAT R2026a target and continuous fixed-command runs with **zero warnings and zero errors**. Re-solving at a tighter integration tolerance (10⁻¹³ versus 10⁻¹²) shifted the Titan entry position by 0.376 m and velocity by 0.070 mm/s, confirming numerical repeatability after targeting.
-
-Native GMAT `EclipseLocator` replays measured planetary umbra durations of **29.3 min at Venus**, **30.6 min at Earth 1**, and **19.9 min at Earth 2**. A solar radiation pressure (SRP) sensitivity test also showed that increasing the assumed area-to-mass ratio from 0.000111 m²/kg (1 m² / 9,008.25 kg) to 0.006 m²/kg shifted the un-retargeted Venus pass by 7,172 km, making SRP retargeting with final spacecraft mass and optical properties a primary refinement item before operational design.
+Profile D v2 upgrades the inner-planet and Saturn-system flyby physics to spherical-harmonic gravity fields (Earth 40×40, Venus 32×32, Titan 5×5, and Saturn 4×0) and is verified across both native GMAT R2026a targeting and continuous fixed-command runs. Re-solving at a tighter integration tolerance (10⁻¹³ versus 10⁻¹²) shifted the Titan entry position by 0.376 m and velocity by 0.070 mm/s, confirming numerical repeatability after targeting.
 
 ## Current Status
 
-Both frozen outbound architectures have been consolidated into a combined Titan EDL handoff package with verified JSON/CSV state files, frame conventions, and integrity checksums. Open items remaining for future phases include SRP retargeting with finalized spacecraft properties, thermal environment evaluation for the inner-system Venus–Earth option, entry heating and landing-corridor assessment, launch vehicle mass integration, and navigation/TCM delta-V budgets.
+Both outbound trajectories have been consolidated into a combined Titan EDL handoff package with verified JSON/CSV state files, frame conventions, and integrity checksums. Open items remaining for future phases include entry heating and landing-corridor assessment, launch vehicle mass integration, and navigation/TCM delta-V budgets.
 
 Preliminary Titan-to-Earth return trajectory work has also been performed; surface ascent and integrated return architecture remain under development in coordination with the rest of the team.
 
-The first two GMAT screenshots in the gallery show the frozen **ER40 Case 103** and **Profile D v2** full mission profiles in `SunICRF`. The three closer-in planet-centered views are retained from an earlier trajectory configuration to illustrate local encounter geometry.
+The first two GMAT screenshots in the gallery show the **ER40 Case 103** and **Profile D v2** full mission profiles in `SunICRF`. The three closer-in planet-centered views are retained from an earlier trajectory configuration to illustrate local encounter geometry.
