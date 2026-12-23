@@ -22,23 +22,25 @@ experience:
   - role: Interplanetary Trajectory Lead
     organization: HERCULES · University of Tennessee Senior Design
     period: Fall 2026–Present
-    summary: Responsible for outbound and preliminary return trajectory development on a five-person Titan sample-return mission team.
+    summary: Lead interplanetary trajectory design on a five-person Titan sample-return team, covering Earth–Jupiter–Titan and low-energy Earth–Venus–Earth–Earth–Titan outbound architectures, launch vehicle trade studies, and return trajectory work.
   - role: Co-Founder, Team Lead & Principal Investigator
     organization: University of Tennessee NASA Micro-g NExT Team
     period: August 2023–June 2024
-    summary: Led mechanical development, NASA coordination, fabrication, and technical documentation for a lunar EVA mapbook holder.
+    summary: Co-founded UT's first NASA Micro-g NExT team, secured funding, coordinated directly with NASA, fabricated a lunar EVA mapbook holder, and tested hardware at the Neutral Buoyancy Laboratory.
   - role: Undergraduate Researcher
     organization: UT Institute for Advanced Materials and Manufacturing
     period: September 2023–January 2024
-    summary: Supported direct ink writing materials research through sample preparation, cure analysis, additive manufacturing, and mechanical testing.
-  - role: Mechanical Design Team Member & Team Administrator
-    organization: University of Tennessee NASA Lunabotics Team
-    period: August 2023–May 2024
-    summary: Assisted with scoop design and supported funding applications, financial administration, and team reporting.
+    summary: Supported direct ink writing materials research through resin sample preparation, vacuum chamber operation, additive manufacturing (FDM, SLA, DLP, DIW), and mechanical testing.
+  - role: Mechanical Design Member & Team Administrator
+    organization: NASA Lunabotics
+    summary: Assisted with mechanical design and supported team administration.
+  - role: Member
+    organization: Student Space Technology Association (SSTA)
+    summary: Member of UT Knoxville's student space technology and rocketry organization.
 skills:
-  - title: Computational Tools
-    items: [MATLAB, Microsoft Excel, NASA GMAT, Python fundamentals, Simulink, SciPy and SPICE project experience]
-    note: MATLAB and Excel are among my strongest tools. GMAT experience comes from mission design; Python experience includes fundamentals and project-based numerical analysis.
-  - title: Design, Manufacturing & Testing
-    items: [Fusion 360, "Additive manufacturing (FDM, SLA, DLP, DIW)", Waterjet cutting, Mechanical assembly, Mechanical testing, Vacuum chamber operation]
-    note: Hands-on fabrication and experimental experience, with comparatively limited Fusion 360 experience.
+  - title: Software & Analysis
+    items: [NASA GMAT, MATLAB, Python, NumPy, SciPy, JPL SPICE, JPL Horizons, Microsoft Excel]
+  - title: Engineering & Hardware
+    items: [Fusion 360, "Additive manufacturing (FDM, SLA, DLP, DIW)", Waterjet cutting, Mechanical assembly, Mechanical testing, Vacuum chamber operation, Technical documentation]
+  - title: AI & Automation
+    items: [AI-assisted engineering workflows, Agent orchestration, Automated scripting]
