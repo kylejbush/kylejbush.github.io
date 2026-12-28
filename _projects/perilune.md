@@ -140,7 +140,7 @@ Six short walkthroughs in the [PERILUNE repository](https://github.com/kylejbush
 | Area | Notes |
 | --- | --- |
 | Mission geometry | Launch ends at 28.573° inclination and its error covariance is mapped into the equatorial transfer for sensitivity testing, rather than modeling a physical plane change or launch window. |
-| Transfer validation | Uses a simplified circular Moon and point-mass gravity. A standalone NASA GMAT script is staged in the repository, though it has not yet been executed as an independent check. |
+| Transfer validation | Transfer targeting uses a synthetic circular Moon and point-mass gravity; independent propagation checks against NASA GMAT R2026a (`RungeKutta89`) match to 3.63 mm (two-body) and 3.71 mm (matched DE405 three-body, 1,173 steps) over 4.0 days ([record](https://github.com/kylejbush/perilune/blob/main/docs/gmat_verification_record.md)). |
 | Navigation handoffs | Mission phases hand off explicitly using a refreshed navigation state at the descent gate. The high relay-assisted precision assumes accurate relay positions (an injected 100 m beacon bias degraded filter consistency sharply). |
 | Touchdown and relays | The simulation stops at first surface contact (no landing-leg dynamics). Relay traffic, data volumes, and link budgets represent conceptual lunar scenarios. |
 
