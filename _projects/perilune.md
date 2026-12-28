@@ -2,147 +2,146 @@
 title: "PERILUNE — Autonomous Lunar Lander GNC Simulator"
 period: "December 2026"
 status: "Completed"
-role: "Lead Developer & Simulation Architect"
+role: "Developer"
 organization: "Independent Portfolio Project"
 disciplines: ["GNC", "Mission design"]
-description: "End-to-end Python guidance, navigation, and control simulation from Kennedy launch through cislunar orbit determination, 6-DOF attitude control, ELFO relay routing, and convex powered descent."
-tools: ["Python", "NumPy", "SciPy", "CVXPY", "Matplotlib", "Plotly", "pytest", "Ruff", "GitHub Actions", "Extended Kalman Filter", "MEKF", "Linear Covariance", "Lossless Convexification", "Multi-hop Routing", "Conjunction Assessment"]
+description: "An open-source Python simulation modeling a lunar lander from launch in Florida through cislunar navigation, attitude control, lunar relay communications, and powered descent to touchdown."
+tools: ["Python", "NumPy", "SciPy", "CVXPY", "Matplotlib", "Plotly", "pytest", "Ruff", "GitHub Actions", "Extended Kalman Filter", "Linear Covariance", "Lossless Convexification", "Multi-hop Routing", "Conjunction Assessment"]
 tools_heading: "Tools & Technical Skills"
 order: 15
 card_cover: /assets/images/perilune/fig01_mission_overview.svg
-card_cover_alt: "Mission schematic from Kennedy Space Center launch through translunar coast, six ELFO lunar relays, and powered descent touchdown."
+card_cover_alt: "Mission schematic from Kennedy Space Center launch through translunar coast, six lunar relay satellites, and powered descent touchdown."
 cover: ""
 cover_alt: ""
 highlights:
-  - {value: "0.29 m", unit: "2.34 m P99 · 498/500 passed", label: "Held-out powered descent"}
-  - {value: "104.5 m/s", unit: "P99 · 0 lunar impacts", label: "Midcourse TCM budget (1,000 flights)"}
-  - {value: "99.29%", unit: "227.17 GB · 6 ELFO relays", label: "Simulated lunar relay uptime"}
-  - {value: "121", unit: "pytest · Ruff CI", label: "Automated verification tests"}
+  - {value: "0.29 m", unit: "498/500 unseen runs passed", label: "Nominal touchdown miss"}
+  - {value: "104.5 m/s", unit: "99th percentile, 0 impacts", label: "Midcourse burn budget (1,000 flights)"}
+  - {value: "99.29%", unit: "6 relay satellites", label: "Simulated lunar comms uptime"}
 figures:
   - id: mission-overview
     path: "/assets/images/perilune/fig01_mission_overview.png"
-    alt: "Mission schematic from Kennedy Space Center launch through translunar coast, six ELFO lunar relays, and powered descent touchdown."
-    caption: "Figure 1. Mission sequence from a 158.6 t launch stack to lunar contact. The three transfer corrections occur at 18, 54, and 84 hours. The lunar network comprises six ELFO relays in two inclined orbital planes."
+    alt: "Mission schematic from Kennedy Space Center launch through translunar coast, six lunar relay satellites, and powered descent touchdown."
+    caption: "Figure 1. Full mission timeline from a 158.6 t launch stack to lunar touchdown. Three midcourse correction burns happen at 18, 54, and 84 hours after launch, supported by six relay satellites in two inclined lunar orbits."
   - id: ascent-tli
     path: "/assets/images/perilune/fig02_ascent_tli.png"
-    alt: "Altitude versus ground range from Kennedy Space Center, inertial velocity loss waterfall, and first midcourse correction P99 comparison."
-    caption: "Figure 2. Ascent and finite injection. The waterfall accounts for Earth rotation, nozzle back pressure, gravity, drag, and steering. Replacing the placeholder prior with closed-loop ascent covariance lowers TCM-1 linear-covariance P99 from 101.13 to 7.05 m/s."
+    alt: "Altitude versus ground range from Kennedy Space Center, velocity loss breakdown, and first midcourse correction comparison."
+    caption: "Figure 2. Launch ascent and translunar injection burn. The breakdown tracks velocity gains and losses from Earth's rotation, nozzle back pressure, gravity, drag, and steering. Feeding realistic closed-loop ascent errors into the transfer lowered the first midcourse correction (99th percentile) from 101.13 to 7.05 m/s."
   - id: transfer-bplane
     path: "/assets/images/perilune/fig03_transfer_bplane.png"
-    alt: "Earth-Moon rotating-frame transfer trajectory, lunar approach close-up, and perilune B-plane 3-sigma uncertainty ellipses."
-    caption: "Figure 3. Nominal transfer and 100 km lunar approach. Perilune B-plane contours show three-standard-deviation semiaxes from linear covariance propagation and 1,000 controlled simulations (measured major semiaxis 92.43 km)."
+    alt: "Earth-Moon rotating-frame transfer trajectory, lunar approach close-up, and arrival uncertainty ellipses."
+    caption: "Figure 3. Four-day transfer and 100 km lunar approach. The arrival plot compares three-standard-deviation uncertainty ellipses from fast linear covariance math against 1,000 simulated flights (92.43 km major semiaxis)."
   - id: navigation-od
     path: "/assets/images/perilune/fig04_navigation_od.png"
-    alt: "Normalized DSN range and range-rate innovations, blackout NEES recovery with state noise compensation, and LLO position 1-sigma comparison."
-    caption: "Figure 4. Normalized Deep Space Network innovations and ±3σ bounds, 12-hour blackout response under unmodeled acceleration bias, and radial/along-track/normal 1σ errors in low lunar orbit. Adding relay cross-links reduces formal along-track 1σ from 0.377 m (DSN only) to 0.139 m."
+    alt: "Deep Space Network tracking residuals, 12-hour blackout filter recovery, and lunar orbit position error comparison."
+    caption: "Figure 4. Deep Space Network tracking residuals within three-sigma bounds, filter recovery after a 12-hour tracking blackout with an unmodeled acceleration bias, and position uncertainty in low lunar orbit. Adding relay cross-links cuts estimated along-track error from 0.377 m (Earth tracking only) to 0.139 m."
   - id: adcs-ops
     path: "/assets/images/perilune/fig05_adcs_ops.png"
-    alt: "Six orbits of pointing error and mode timeline, discrete-loop Bode magnitude and phase margins, star-tracker dropout recovery, and eclipse safe-mode battery recovery."
-    caption: "Figure 5. Pointing error and commanded modes over six lunar orbits, sampled-loop Bode response (33.98 dB gain margin, 68.64° phase margin), 5-minute star-tracker dropout recovery, and extended-eclipse safe-mode battery recovery."
+    alt: "Six orbits of pointing error and mode timeline, control-loop stability margins, star-tracker dropout recovery, and eclipse battery recovery."
+    caption: "Figure 5. Pointing error and spacecraft modes across six lunar orbits, control-loop stability margins (33.98 dB gain margin, 68.64° phase margin), recovery from a 5-minute star-tracker dropout, and battery recovery during an extended eclipse."
   - id: relay-network
     path: "/assets/images/perilune/fig06_relay_network.png"
-    alt: "Multi-hop relay route to Madrid, Relay-2 loss throughput outage, fleet-size uptime trade, and 2D encounter-plane collision probability ellipses before and after CAM."
-    caption: "Figure 6. Relay geometry projected onto the lunar equatorial plane, throughput during Relay-2 loss (540 s outage), fleet-size uptime trade, and 95% encounter-plane contours. A 0.266 cm/s avoidance burn reduces modeled collision probability from 0.05694 to 9.0 × 10⁻⁷."
+    alt: "Multi-hop relay route to Madrid, outage during Relay-2 failure, fleet-size uptime trade, and collision-probability contours before and after an avoidance burn."
+    caption: "Figure 6. Relay path back to Earth's Madrid antenna, throughput drop when Relay 2 fails (540 s outage), uptime vs. number of relays, and 95% encounter ellipses. A tiny 0.266 cm/s avoidance burn drops the modeled collision probability from 0.05694 to 9.0 × 10⁻⁷."
   - id: powered-descent
     path: "/assets/images/perilune/fig07_powered_descent.png"
-    alt: "Spherical-Moon braking arc, LCvx terminal descent inside the 20-degree glide-slope cone, thrust profile versus bounds, and 150 m east hazard-avoidance divert."
-    caption: "Figure 7. Spherical braking covers 243.39 km of lunar surface arc. The terminal reference remains above the 20° glide boundary and within the 1.5–6.0 kN thrust envelope. The final panel resolves nominal and 150 m eastward divert touchdowns."
+    alt: "Main lunar braking arc, terminal powered descent inside a 20-degree approach cone, thrust profile versus limits, and 150 m east hazard-avoidance divert."
+    caption: "Figure 7. The main braking burn spans 243.39 km across the lunar surface. Terminal guidance stays above the 20° glide-slope limit and within the 1.5–6.0 kN engine throttle range. The last panel shows both the nominal landing and a 150 m eastward divert."
   - id: touchdown-mc
     path: "/assets/images/perilune/fig08_touchdown_mc.png"
-    alt: "Held-out 500-trial touchdown scatter with 99% Gaussian contour, vertical and horizontal speed histograms, tilt angle histogram, and remaining propellant margin."
-    caption: "Figure 8. Held-out ensemble of 500 first contacts (unseen seed 20270201). The 99% Gaussian position contour contains 99.2% of samples. Crosses mark the two horizontal-speed violations; minimum remaining propellant was 86.62 kg."
+    alt: "Scatter of 500 unseen touchdown trials with 99% contour, vertical and horizontal speed histograms, tilt histogram, and remaining propellant."
+    caption: "Figure 8. Five hundred simulated landings using an unseen random seed (20270201). The 99% position contour holds 99.2% of trials. Crosses mark the two runs that landed too fast horizontally. Minimum leftover propellant was 86.62 kg."
 documents_heading: "Interactive 3D Scenes"
 documents:
-  - title: "Earth–Moon Transfer, LLO & 6-Sat ELFO Relay Network"
+  - title: "Earth–Moon Transfer, Lunar Orbit & 6-Sat Relay Network"
     path: "/assets/interactive/perilune/transfer_and_relays.html"
-    detail: "Interactive 3D Plotly scene · Active multi-hop route snapshot"
+    detail: "Interactive 3D Plotly scene · Active multi-hop relay snapshot"
     view_label: "Open 3D Scene"
     hide_download: true
     new_tab: true
-  - title: "LCvx Powered Descent & 150 m Hazard Divert"
+  - title: "Powered Descent & 150 m Hazard Divert"
     path: "/assets/interactive/perilune/powered_descent_3d.html"
-    detail: "Interactive 3D Plotly scene · 20° glide-slope cone & touchdown ellipse"
+    detail: "Interactive 3D Plotly scene · 20° glide-slope cone & touchdown scatter"
     view_label: "Open 3D Scene"
     hide_download: true
     new_tab: true
 ---
 ## Project Overview
 
-A small landing miss can hide an unsafe arrival. PERILUNE's nominal lander touched down **0.29 m** from its target. Across 500 held-out simulations on an unseen seed, 498 met every contact limit—the other two reached the surface with excess horizontal speed while still landing within 7.2 m of the pad.
+A landing that looks accurate on a map can still hit the ground too fast sideways. PERILUNE's nominal lunar lander touched down **0.29 m** from the pad. Across 500 fresh test flights on an unseen random seed, 498 met every landing limit. The other two still landed within 7.2 m of the target, but arrived moving too fast horizontally.
 
-PERILUNE is a modular, open-source Python simulation following a conceptual 1,200 kg lunar lander from a Kennedy Space Center launch through translunar navigation, six lunar orbits of attitude control and operations, a six-satellite ELFO relay network, and convex powered descent to first contact.
+PERILUNE is an open-source Python simulation of a conceptual 1,200 kg lunar lander. It follows the full flight from launch at Kennedy Space Center through translunar navigation, six lunar orbits of attitude control and operations, a six-satellite lunar relay network, and powered descent to first contact with the surface. The project includes 121 automated tests (`pytest`) and style checks (`Ruff`) running in GitHub Actions.
 
-**Source code & walkthroughs:** [github.com/kylejbush/perilune](https://github.com/kylejbush/perilune) · [Inside the Code (6 Python Guides)](https://github.com/kylejbush/perilune/blob/main/docs/learn/README.md) · [Validation Record (Phase 5)](https://github.com/kylejbush/perilune/blob/main/docs/phase5_record.md)
+**Links:** [Source code on GitHub](https://github.com/kylejbush/perilune) · [Code Walkthroughs (6 Python Guides)](https://github.com/kylejbush/perilune/blob/main/docs/learn/README.md) · [Detailed Validation Notes](https://github.com/kylejbush/perilune/blob/main/docs/phase5_record.md)
 
 {% include engineering-figure.html id="mission-overview" %}
 
-| Segment | Measured result |
+| Mission phase | Key result |
 | --- | --- |
-| Kennedy ascent | 158.6 t stack, 28.24 kPa peak dynamic pressure, 4.90 g axial load |
-| Finite translunar injection | 70.27 s restart, 475.05 kg upper-stage reserve, 500/500 closed-loop within gates |
-| Earth–Moon transfer | 4.0 days to 100 km perilune, 3.134964 km/s impulsive reference |
-| Midcourse targeting | 104.53 m/s total P99 over 1,000 controlled flights, zero lunar impacts |
-| Lunar attitude control | 25 slews over six orbits, 0.0181° final error, 33.98 dB gain / 68.64° phase margin |
-| Relay service | 6 ELFO relays, 99.29% uptime, 227.17 GB delivered, 540 s worst N−1 outage |
-| Hazard divert | 150 m eastward retarget at 20 s, 0.279 m miss |
-| Held-out descent | 99.6% passed (498/500), 0.963 m CEP, 2.339 m P99, 86.62 kg min propellant |
+| Launch ascent | 158.6 t stack, 28.24 kPa peak dynamic pressure, 4.90 g axial load |
+| Translunar injection burn | 70.27 s upper-stage restart, 475.05 kg leftover propellant, 500/500 runs passed |
+| Earth–Moon transfer | 4.0 days to 100 km perilune, 3.135 km/s reference burn |
+| Midcourse corrections | 104.53 m/s total budget (99th percentile, 1,000 flights), zero lunar impacts |
+| Attitude control | 25 slews over six lunar orbits, 0.0181° final pointing error |
+| Relay network | 6 satellites, 99.29% uptime, 227.17 GB delivered, 540 s worst single-failure outage |
+| Hazard divert | 150 m eastward retarget 20 s past the approach gate, 0.279 m landing miss |
+| Held-out landings | 498/500 passed (99.6%), 0.963 m median miss, 2.339 m (99th percentile), 86.62 kg min propellant |
 
-## From the Pad to the First Correction
+## From the Launch Pad to the First Course Correction
 
-Earth's rotation contributes 408.46 m/s at Kennedy Space Center. The ascent model separates air-relative velocity (for Mach-dependent drag and dynamic pressure) from inertial velocity (for energy accounting). Through the transonic region, the booster throttles to 84%, keeping peak dynamic pressure to 28.24 kPa and axial acceleration to 4.90 g. The restartable upper stage inserts into a 200 km circular parking orbit, coasts for 15 minutes, and performs a finite-burn translunar injection.
+Earth's rotation adds 408.46 m/s of free speed at Kennedy Space Center. To model drag and heating accurately, the ascent code tracks air-relative velocity separately from inertial velocity. Throttling the booster down to 84% through the speed of sound holds peak dynamic pressure at 28.24 kPa and axial acceleration at 4.90 g. After reaching a 200 km parking orbit, the upper stage coasts for 15 minutes and restarts for the translunar injection burn toward the Moon.
 
-Of 500 open-loop trials, 146 aborted before completing injection. Closed-loop pitch updates and an energy-targeted cutoff put 500 of 500 flights inside the orbit and C3 gates—and reduced the predicted `TCM-1` linear-covariance P99 from **101.13 to 7.05 m/s** when replacing the placeholder prior.
+In 500 open-loop test flights with no feedback, 146 failed to complete injection. Adding closed-loop steering updates and an energy-based engine cutoff got all 500 flights into the target orbit and launch-energy window. Passing those realistic launch errors forward also dropped the predicted first midcourse correction (99th percentile) from **101.13 to 7.05 m/s** compared to the initial placeholder assumptions.
 
 {% include engineering-figure.html id="ascent-tli" %}
 
-## Finding and Tracking the Arrival
+## Tracking the Spacecraft to the Moon
 
-An integrated 42-state variational state transition matrix maps departure perturbations across the four-day Earth–Moon transfer. Projecting arrival dispersions onto the incoming lunar B-plane makes the directional geometry clear; linear covariance (LinCov) and 1,000 closed-loop Monte Carlo trajectories agree closely on the perilune ellipse (92.02 vs. 92.43 km major semiaxis at 3σ).
+Across the four-day Earth–Moon transfer, the simulator tracks how launch and burn errors spread using linear covariance propagation (mapping perturbations through a 42-state sensitivity matrix) and checks that math on the lunar arrival target plane (B-plane). Across 1,000 simulated flights, the fast linear prediction closely matched the Monte Carlo scatter (92.02 vs. 92.43 km major semiaxis at three standard deviations).
 
 {% include engineering-figure.html id="transfer-bplane" %}
 
-During a 12-hour tracking blackout with an unmodeled acceleration bias, a zero-process-noise filter becomes severely overconfident. Enabling state noise compensation (SNC) lets uncertainty grow across the gap and brings mean normalized estimation error squared (NEES) back to 5.94 for the six-state filter. In low lunar orbit, adding ELFO relay cross-links lowers formal along-track 1σ from 235.83 km (open loop) and 0.377 m (DSN only) to **0.139 m**—conditional on accurate relay ephemerides.
+Next, I tested how the navigation filter handles bad conditions. During a 12-hour tracking blackout with an unmodeled acceleration bias, a filter with zero process noise became badly overconfident about where it was. Adding extra modeled uncertainty (state noise compensation) allowed the error estimate to grow properly across the gap and brought the filter's consistency score (mean normalized estimation error squared, where a well-tuned six-state filter sits near 6.0) back to 5.94. In low lunar orbit, adding cross-link measurements from the relay satellites lowered estimated along-track position error from 235.83 km (no tracking) and 0.377 m (NASA Deep Space Network only) down to **0.139 m**, assuming the relay positions themselves are well known.
 
 {% include engineering-figure.html id="navigation-od" %}
 
 ## Operating in Lunar Orbit
 
-The 6-DOF attitude subsystem couples rigid-body quaternion dynamics, three reaction wheels, RCS backup, lunar gravity-gradient and SRP torques, a six-state multiplicative EKF (MEKF), and a deterministic flight-rule supervisor with hysteresis. Dedicated fault injections verify 5-minute star-tracker dropout recovery, autonomous wheel desaturation (`4.32 g` RCS propellant), and extended-eclipse safe-mode load shedding (`16.45% → 50.53%` battery SoC).
+The full 6-degree-of-freedom attitude simulator models a rigid lander using quaternions, three reaction wheels, backup thrusters, gravity-gradient and solar-pressure disturbance torques, a multiplicative extended Kalman filter for attitude estimation, and simple flight rules that switch spacecraft modes automatically. Injected faults tested recovery from a 5-minute star-tracker dropout, automatic wheel desaturation (`4.32 g` of thruster propellant), and safe-mode load shedding during a long eclipse (recovering battery charge from `16.45%` to `50.53%`).
 
 {% include engineering-figure.html id="adcs-ops" %}
 
-The six-satellite 12-hour ELFO relay network evaluates RF/optical link budgets (`3 dB` margin threshold), multi-hop Dijkstra routing with a single handover penalty, South Pole coverage (`99.65%` vs. `0%` direct), and structured JSONL operations telemetry (94 events). Dropping Relay 2 mid-mission triggers autonomous rerouting through Relays 5 and 4, leaving a 540 s outage against a 300 s target. Vectorized screening evaluates 1,200 encounter pairs in 130 ms; an injected high-risk conjunction triggers a 0.266 cm/s tangential collision-avoidance maneuver reducing modeled `P_c` from `0.05694` to `9.0 × 10⁻⁷`.
+For communications, six relay satellites fly in two inclined elliptical lunar frozen orbits (ELFO) tuned to keep the lunar South Pole in view (`99.65%` coverage vs. `0%` for direct line-of-sight to Earth). The simulation checks radio and optical link margins (`3 dB` threshold), picks multi-hop routes to Earth with Dijkstra's algorithm, and logs 94 structured operations events. When Relay 2 is deliberately dropped mid-mission, traffic automatically reroutes through Relays 5 and 4, though the switchover leaves a 540 s outage against a 300 s goal. It also screens 1,200 orbital conjunction pairs in 130 ms and triggers a 0.266 cm/s avoidance burn during an injected close pass, cutting the modeled collision probability from `0.05694` to `9.0 × 10⁻⁷`.
 
 {% include engineering-figure.html id="relay-network" %}
 
-## Braking, Retargeting and Touchdown
+## Braking, Retargeting, and Touchdown
 
-A spherical-Moon main braking arc removes most orbital speed over 243.39 km of surface arc (17.02 km below the initial tangent plane) before handing off to a 2 km approach gate. Açıkmeşe–Ploen lossless convexification (LCvx, solved via CVXPY/Clarabel) generates optimal terminal guidance inside a 20° glide-slope cone and 1.5–6.0 kN thrust envelope, verified independently in continuous-time spherical gravity. Twenty seconds past the gate, a hazard-avoidance scenario shifts the target 150 m east and replans onboard to land within **0.279 m**.
+A main braking burn scrubs off most of the lander's orbital speed across 243.39 km of lunar ground track before handing off to a 2 km approach gate. From there, the simulator uses lossless convexification (solved with `CVXPY` and `Clarabel`) to compute fuel-efficient terminal trajectories that stay inside a 20° glide-slope cone and the engine's 1.5–6.0 kN throttle limits, then checks those trajectories inside continuous spherical gravity. In a hazard-avoidance test 20 seconds past the gate, the target shifts 150 m east and the lander replans onboard to touch down within **0.279 m**.
 
 {% include engineering-figure.html id="powered-descent" %}
 
-The tuning-seed ensemble passed 500 of 500 flights. Evaluating the same controller on an unseen held-out seed (`20270201`) caught **two horizontal-speed violations** (3.62 and 2.58 m/s against a 1.0 m/s limit) and showed every flight reaching the 5° TVC gimbal stop. Testing a softer final-10 s pitch taper preserved both failures and raised the peak speed to 3.90 m/s—isolating earlier lateral braking as the primary lever for steering margin.
+On the tuning random seed, all 500 landings passed. Running the exact same controller on a fresh unseen seed (`20270201`) caught **two horizontal-speed violations** (3.62 and 2.58 m/s against a 1.0 m/s limit) and showed every trial hitting the 5° gimbal steering stop. Trying a gentler pitch taper during the final 10 seconds kept both failures and actually raised peak sideways speed to 3.90 m/s, pointing to earlier lateral braking as the real fix for steering margin.
 
 {% include engineering-figure.html id="touchdown-mc" %}
 
-## Inside the Code
+## What Stood Out in the Code
 
-Six focused walkthroughs in the [PERILUNE GitHub repository](https://github.com/kylejbush/perilune/blob/main/docs/learn/README.md) explain the core numerical and software patterns with runnable scratch experiments:
+Six short walkthroughs in the [PERILUNE repository](https://github.com/kylejbush/perilune/blob/main/docs/learn/README.md) cover the main numerical and engineering lessons with runnable examples:
 
-- **Split integration at events.** Solve for the exact instant of fairing release, drop shroud mass, and integrate the remainder of the step. Touchdown uses 32-step bisection across all 14 states at first contact.
-- **Rotate full coupled covariances.** Transform both position and velocity blocks through a shared RTN basis to preserve energy-canceling correlations into maneuver targeting.
-- **Audit units before blaming the filter.** Rescaling velocity from km/s to m/s cut peak covariance conditioning from `6.52 × 10¹⁵` to `6.56 × 10⁹` across 1,344,000 matrices while keeping physical standard deviations unchanged to `3.1 × 10⁻¹⁶`.
-- **Use paired seeds and keep failures.** Retaining open-loop aborts, filter divergence cases, non-tight SOCP candidates, Relay-2 SLA breaches, and both held-out speed violations turns the simulator into a diagnostic tool rather than a highlight reel.
+- **Split integration at discrete events.** At fairing release, the solver finds the exact separation time, drops the fairing mass, and finishes the step from there. Touchdown uses 32-step bisection across all 14 state variables to catch first contact accurately.
+- **Rotate coupled error matrices together.** Rotating position and velocity errors in the same local frame preserves the correlations between them when targeting midcourse burns.
+- **Check units before blaming the filter.** Switching velocity units from km/s to m/s cut peak covariance conditioning from `6.52 × 10¹⁵` to `6.56 × 10⁹` across 1,344,000 matrices without changing physical answers past `3.1 × 10⁻¹⁶`.
+- **Keep the failed runs.** Retaining the open-loop aborts, blackout divergence cases, Relay-2 outage miss, and both unseen touchdown failures made it obvious where the simulator and controller actually broke.
 
-*AI-assisted programming and agent orchestration were used during computational development; verification gates, held-out failure cases, and code readability were independently audited.*
+*AI-assisted programming and agent orchestration were used during development, and verification gates, held-out failure cases, and code readability were independently reviewed.*
 
-## Modeling Scope
+## Scope and Assumptions
 
-| Area | Interpretation |
+| Area | Notes |
 | --- | --- |
-| Mission geometry | Launch reaches 28.573° inclination; its covariance is mapped through RTN into the equatorial transfer for sensitivity analysis. No physical plane change or launch-window targeting joins them. |
-| Validation | Transfer uses a synthetic circular Moon and point-mass primaries. Independent NASA GMAT R2026a execution was skipped because `GmatConsole.exe` was unavailable locally (a standalone script is staged in the repository). |
-| Guidance and navigation | Phase boundaries use explicit handoffs and a nav-refreshed descent gate. Formal relay precision assumes accurate relay ephemerides; an unmodeled 100 m beacon bias degraded NEES sharply. |
-| Landing and service | Simulation terminates at first surface contact (excluding leg dynamics). Relay throughput, link budgets, and traffic catalogs represent conceptual lunar scenarios. |
+| Mission geometry | Launch ends at 28.573° inclination and its error covariance is mapped into the equatorial transfer for sensitivity testing, rather than modeling a physical plane change or launch window. |
+| Transfer validation | Uses a simplified circular Moon and point-mass gravity. A standalone NASA GMAT script is staged in the repository, though it has not yet been executed as an independent check. |
+| Navigation handoffs | Mission phases hand off explicitly using a refreshed navigation state at the descent gate. The high relay-assisted precision assumes accurate relay positions (an injected 100 m beacon bias degraded filter consistency sharply). |
+| Touchdown and relays | The simulation stops at first surface contact (no landing-leg dynamics). Relay traffic, data volumes, and link budgets represent conceptual lunar scenarios. |
 
-*Vector SVG downloads for Figures 1–8 are available in [`docs/web/figures/`](https://github.com/kylejbush/perilune/tree/main/docs/web/figures).*
+*Vector SVG versions of Figures 1–8 are stored in [`docs/web/figures/`](https://github.com/kylejbush/perilune/tree/main/docs/web/figures).*
