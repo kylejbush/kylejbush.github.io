@@ -10,7 +10,7 @@ tools: ["Python", "NumPy", "SciPy", "CVXPY", "Matplotlib", "Plotly", "pytest", "
 tools_heading: "Tools & Technical Skills"
 order: 15
 card_cover: /assets/images/perilune/fig01_mission_overview.svg
-card_cover_alt: "Mission schematic from Kennedy Space Center launch through translunar coast, six lunar relay satellites, and powered descent touchdown."
+card_cover_alt: "Earth-Moon inertial transfer trajectory showing the moving Moon's orbit, midcourse corrections at 18, 54, and 84 hours, DSN blackout window, range, and speed."
 cover: ""
 cover_alt: ""
 highlights:
@@ -20,8 +20,8 @@ highlights:
 figures:
   - id: mission-overview
     path: "/assets/images/perilune/fig01_mission_overview.png"
-    alt: "Mission schematic from Kennedy Space Center launch through translunar coast, six lunar relay satellites, and powered descent touchdown."
-    caption: "Figure 1. Full mission timeline from a 158.6 t launch stack to lunar touchdown. Three midcourse correction burns happen at 18, 54, and 84 hours after launch, supported by six relay satellites in two inclined lunar orbits."
+    alt: "Earth-Moon inertial transfer trajectory showing the moving Moon's orbit, midcourse corrections at 18, 54, and 84 hours, DSN blackout window, range, and speed."
+    caption: "Figure 1. Nominal four-day transfer in the Earth-centered inertial (ECI) frame. Panel (a) shows the true-scale trajectory intercepting the moving Moon inside its 66.2 × 10³ km sphere of influence (SOI), with midcourse corrections at 18, 54, and 84 hours and the 30–42 hour Deep Space Network blackout. Panels (b) and (c) track distance from Earth and the Moon and inertial speed across the 96-hour coast."
   - id: ascent-tli
     path: "/assets/images/perilune/fig02_ascent_tli.png"
     alt: "Altitude versus ground range from Kennedy Space Center, velocity loss breakdown, and first midcourse correction comparison."
