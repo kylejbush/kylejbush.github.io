@@ -30,6 +30,10 @@ figures:
     path: "/assets/images/perilune/fig03_transfer_bplane.png"
     alt: "Earth-Moon rotating-frame transfer trajectory, lunar approach close-up, and arrival uncertainty ellipses."
     caption: "Figure 3. Four-day transfer and 100 km lunar approach. The arrival plot compares three-standard-deviation uncertainty ellipses from fast linear covariance math against 1,000 simulated flights (92.43 km major semiaxis)."
+  - id: gmat-parity
+    path: "/assets/images/perilune/fig09_gmat_parity.png"
+    alt: "Position difference, velocity difference, and endpoint parity comparing PERILUNE DOP853 against NASA GMAT R2026a RungeKutta89 over four days."
+    caption: "Figure 9. Independent trajectory check against NASA GMAT R2026a over four days (1,173 native steps with matched DE405 Moon states). Final agreement is 3.71 mm and 0.0177 µm/s for the three-body arc and 3.63 mm for the two-body arc (spline interpolation sensitivity: 6.44 µm)."
   - id: navigation-od
     path: "/assets/images/perilune/fig04_navigation_od.png"
     alt: "Deep Space Network tracking residuals, 12-hour blackout filter recovery, and lunar orbit position error comparison."
@@ -100,6 +104,8 @@ Across the four-day Earth–Moon transfer, the simulator tracks how launch and b
 
 {% include engineering-figure.html id="transfer-bplane" %}
 
+{% include engineering-figure.html id="gmat-parity" %}
+
 Next, I tested how the navigation filter handles bad conditions. During a 12-hour tracking blackout with an unmodeled acceleration bias, a filter with zero process noise became badly overconfident about where it was. Adding extra modeled uncertainty (state noise compensation) allowed the error estimate to grow properly across the gap and brought the filter's consistency score (mean normalized estimation error squared, where a well-tuned six-state filter sits near 6.0) back to 5.94. In low lunar orbit, adding cross-link measurements from the relay satellites lowered estimated along-track position error from 235.83 km (no tracking) and 0.377 m (NASA Deep Space Network only) down to **0.139 m**, assuming the relay positions themselves are well known.
 
 {% include engineering-figure.html id="navigation-od" %}
@@ -144,4 +150,4 @@ Six short walkthroughs in the [PERILUNE repository](https://github.com/kylejbush
 | Navigation handoffs | Mission phases hand off explicitly using a refreshed navigation state at the descent gate. The high relay-assisted precision assumes accurate relay positions (an injected 100 m beacon bias degraded filter consistency sharply). |
 | Touchdown and relays | The simulation stops at first surface contact (no landing-leg dynamics). Relay traffic, data volumes, and link budgets represent conceptual lunar scenarios. |
 
-*Vector SVG versions of Figures 1–8 are stored in [`docs/web/figures/`](https://github.com/kylejbush/perilune/tree/main/docs/web/figures).*
+*Vector SVG versions of Figures 1–9 are stored in [`docs/web/figures/`](https://github.com/kylejbush/perilune/tree/main/docs/web/figures).*
