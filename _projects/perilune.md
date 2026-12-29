@@ -5,8 +5,8 @@ status: "Completed"
 role: "Developer"
 organization: "Independent Portfolio Project"
 disciplines: ["GNC", "Mission design"]
-description: "An open-source Python simulation of a conceptual lunar lander from Kennedy Space Center launch through translunar navigation, attitude control, lunar relay operations, and powered descent."
-tools: ["Python", "NumPy", "SciPy", "CVXPY", "Matplotlib", "Plotly", "pytest", "Ruff", "GitHub Actions", "Extended Kalman Filter", "Linear Covariance", "Lossless Convexification", "Multi-hop Routing", "Conjunction Assessment"]
+description: "An open-source Python and C++17 simulation of a conceptual lunar lander from Kennedy Space Center launch through translunar navigation, attitude control, lunar relay operations, powered descent, and coupled LOX/methane propulsion."
+tools: ["Python", "C++17", "CMake", "NumPy", "SciPy", "CVXPY", "Matplotlib", "Plotly", "pytest", "Ruff", "GitHub Actions", "Extended Kalman Filter", "Linear Covariance", "Lossless Convexification", "Multi-hop Routing", "Conjunction Assessment"]
 tools_heading: "Tools & Technical Skills"
 order: 15
 card_cover: /assets/images/perilune/fig01_mission_overview.svg
@@ -54,6 +54,18 @@ figures:
     path: "/assets/images/perilune/fig08_touchdown_mc.png"
     alt: "Scatter of 500 unseen touchdown trials with 99% contour, vertical and horizontal speed histograms, tilt histogram, and remaining propellant."
     caption: "Figure 8. Five hundred held-out landings using an unseen random seed (20270201). The 99% position contour encloses 99.2% of contacts. Crosses mark the two trials that exceeded the 1.0 m/s horizontal-speed limit; minimum remaining propellant was 86.62 kg."
+  - id: propulsion-characterization
+    path: "/assets/images/perilune/fig10_propulsion_characterization.png"
+    alt: "LOX/methane performance map, injector stiffness margins, feed pressure snapshots, and throttle response."
+    caption: "Figure 10. Pressure-fed LOX/methane plant characterization. At the end of the burn, a 1.5 kN command delivered 1.452 kN; removing regulator droop raised it to 1.461 kN, leaving the fixed metering schedule and pressure-dependent gas properties as the main source of shortfall."
+  - id: coupled-propulsion-mc
+    path: "/assets/images/perilune/fig11_coupled_propulsion_mc.png"
+    alt: "Paired touchdown scatter, horizontal speed tail, remaining propellant, and minimum injector stiffness for ideal thrust and two valve responses."
+    caption: "Figure 11. Paired 500-trial replays on the held-out seed (20270201). Ideal thrust and both coupled plants passed 498/500 trials (trial 489 crossed the 1.0 m/s limit; trial 498 recovered). Median horizontal speed rose from 0.174 to 0.341 m/s with the 100 ms valve."
+  - id: propulsion-root-cause
+    path: "/assets/images/perilune/fig12_propulsion_root_cause.png"
+    alt: "Factor-isolation sweep across valve rate and droop settings, final 15 seconds of trial 489, and landing cutoff thrust decay curves."
+    caption: "Figure 12. Factor-isolation sweep, final 15 s of trial 489, and shutdown thrust decay at 691.6 kg. Removing droop with the fast valve brought trial 489 to 0.968 m/s (trial 367 still failed). From a 2 kN command, the 100 ms and 25 ms valves delivered 196.29 and 76.24 N·s after cutoff."
 documents_heading: "Interactive 3D Scenes"
 documents:
   - title: "Earth–Moon Transfer, Lunar Orbit & 6-Sat Relay Network"
@@ -71,11 +83,11 @@ documents:
 ---
 ## Project Overview
 
-PERILUNE is an open-source Python guidance, navigation, and control (GNC) simulation of a conceptual 1,200 kg lunar lander. It models the mission from launch at Kennedy Space Center through translunar targeting and tracking, six lunar orbits of attitude control, a six-satellite lunar relay network, and powered descent to first surface contact. The repository runs 122 automated tests (`pytest`) and `Ruff` checks in GitHub Actions.
+PERILUNE is an open-source Python and C++17 guidance, navigation, and control (GNC) simulation of a conceptual 1,200 kg lunar lander. It models the mission from launch at Kennedy Space Center through translunar targeting and tracking, six lunar orbits of attitude control, a six-satellite lunar relay network, and powered descent to first surface contact. The repository runs 141 automated Python tests, 29 native C++17 propulsion checks, and `Ruff` checks in GitHub Actions.
 
 On the nominal landing run, the spacecraft touched down **0.29 m** from the target. Across 500 held-out Monte Carlo trials run with a fresh random seed, 498 met every landing limit. The other two landed 4.61 m and 7.21 m from the pad, well inside the position target, but exceeded the 1.0 m/s horizontal-speed limit.
 
-**Links:** [Source code on GitHub](https://github.com/kylejbush/perilune) · [Code Walkthroughs (6 Python Guides)](https://github.com/kylejbush/perilune/blob/main/docs/learn/README.md) · [Validation Record](https://github.com/kylejbush/perilune/blob/main/docs/phase5_record.md)
+**Links:** [Source code on GitHub](https://github.com/kylejbush/perilune) · [Code Walkthroughs (7 Guides)](https://github.com/kylejbush/perilune/blob/main/docs/learn/README.md) · [Validation Record](https://github.com/kylejbush/perilune/blob/main/docs/phase5_record.md) · [Propulsion Record](https://github.com/kylejbush/perilune/blob/main/docs/phase6_record.md)
 
 {% include engineering-figure.html id="mission-overview" %}
 
@@ -89,6 +101,7 @@ On the nominal landing run, the spacecraft touched down **0.29 m** from the targ
 | Relay network | 6 satellites, 99.29% uptime, 227.17 GB delivered, 540 s worst N−1 outage |
 | Hazard divert | 150 m east retarget 20 s after the approach gate, 0.279 m landing miss |
 | Held-out landings | 498/500 passed (99.6%), 0.963 m median miss, 2.339 m P99, 86.62 kg minimum remaining propellant |
+| Coupled propulsion | C++17 at 400 Hz (1.6 µs p99.9), 498/500 passed, 0.341 m/s median speed (100 ms valve) |
 
 ## Ascent and Translunar Injection
 
@@ -138,9 +151,21 @@ All 500 trials passed on the tuning seed. Running the same controller on an unse
 
 {% include engineering-figure.html id="touchdown-mc" %}
 
+## C++17 Propulsion Plant and Coupled Re-Test
+
+The original descent model applied calibrated thrust as soon as guidance requested it. I added a standalone C++17 pressure-fed LOX/methane engine model that tracks propellant from regulated tanks through valves, feed lines, and a pintle injector into the chamber. At 400 Hz (1.6 µs p99.9 per tick), the library integrates impulse and exhaust mass over each guidance interval and exposes them through a C API so the Python 6-DOF lander can replay the same 500 unseen initial states. An independent 12-node Cantera 3.2.0 equilibrium check matched the design point within 1.79% in specific impulse (345.00 s vs. 351.29 s), with four outer-corner nodes exceeding 5%.
+
+{% include engineering-figure.html id="propulsion-characterization" %}
+
+{% include engineering-figure.html id="coupled-propulsion-mc" %}
+
+Cutting the valve time constant from 100 to 25 ms left the 5/s stroke-rate limit intact, so both nominal coupled runs matched the ideal pass count (498/500) while trading trial 498 for trial 489. A much faster actuator lowered peak tracking error by 79% (2,838 to 597.5 N), yet median horizontal speed stayed near 0.35 m/s. The sustained part-throttle thrust shortfall below 3 kN changed the path into the final pitch taper, leaving trial 489 with 1.14 m/s eastward velocity at upright transition compared with 0.66 m/s under ideal thrust. Inverting the low-thrust steady curve restored median speed to 0.173 m/s. Post-cutoff tail-off from 1.5 and 2.0 kN delivered 147.18 / 47.33 N·s and 196.29 / 76.24 N·s for the two nominal valves; a simplified 0.10 s pre-contact cutoff lead eliminated modeled liftoff at both levels.
+
+{% include engineering-figure.html id="propulsion-root-cause" %}
+
 ## Implementation Notes
 
-The [repository](https://github.com/kylejbush/perilune/blob/main/docs/learn/README.md) includes six Python walkthroughs covering the main numerical methods used across the phases. A few implementation choices came up repeatedly while building and checking the simulator:
+The [repository](https://github.com/kylejbush/perilune/blob/main/docs/learn/README.md) includes seven Python and C++17 walkthroughs covering the main numerical methods used across the phases. A few implementation choices came up repeatedly while building and checking the simulator:
 
 - **Event splitting:** The ascent integrator solves for the fairing-release epoch, updates spacecraft mass, and finishes the step from that instant. Touchdown uses 32-step bisection to evaluate all 14 states at first surface contact.
 - **Coupled covariance rotations:** Position and velocity blocks are rotated together in the same RTN basis so cross-terms stay intact when feeding launch dispersions into midcourse targeting.
@@ -157,5 +182,6 @@ The [repository](https://github.com/kylejbush/perilune/blob/main/docs/learn/READ
 | Transfer validation | Transfer targeting uses a circular Moon and point-mass gravity; independent propagation checks against NASA GMAT R2026a (`RungeKutta89`) match to 3.63 mm (two-body) and 3.71 mm (matched DE405 three-body, 1,173 steps) over 4.0 days ([record](https://github.com/kylejbush/perilune/blob/main/docs/gmat_verification_record.md)). |
 | Navigation handoffs | Mission phases hand off explicitly with a refreshed navigation state at the descent gate. The relay-assisted precision assumes accurate relay positions (an injected 100 m beacon bias degraded filter consistency sharply). |
 | Touchdown and relays | The simulation stops at first surface contact (no landing-leg dynamics). Relay traffic, data volumes, and link budgets represent conceptual lunar scenarios. |
+| Propulsion plant | Uses a 4 × 5 analytical thermochemical surrogate checked against Cantera 3.2.0 at 12 nodes (four corner nodes exceed 5%). Four-day cruise boiloff (6.18 kg vented at 1 W/m²) and cutoff tail-off are evaluated separately from the frozen flight ledger. |
 
-*Vector SVG versions of Figures 1–9 are stored in [`docs/web/figures/`](https://github.com/kylejbush/perilune/tree/main/docs/web/figures).*
+*Vector SVG versions of Figures 1–12 are stored in [`docs/web/figures/`](https://github.com/kylejbush/perilune/tree/main/docs/web/figures).*
