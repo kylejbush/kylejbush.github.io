@@ -1,6 +1,6 @@
 ---
 title: "PERILUNE — Autonomous Lunar Lander GNC Simulator"
-period: "2026"
+period: "Winter 2026"
 status: "Completed"
 role: "Developer"
 organization: "Independent Portfolio Project"
