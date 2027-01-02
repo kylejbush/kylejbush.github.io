@@ -92,7 +92,7 @@ documents: []
 ---
 ## Project Overview
 
-HERCULES is a five-person senior design project investigating a conceptual robotic mission to collect samples from Titan, Saturn's largest moon, and return them to Earth.
+HERCULES is a five-person senior design project investigating a conceptual robotic mission to collect a **1 kg cryogenic surface sample** (provisional ≤94 K ceiling) from Titan, Saturn's largest moon, and return it to Earth.
 
 As the team's sole interplanetary trajectory lead, I have developed two complete round-trip mission options in NASA GMAT R2026a:
 
@@ -113,7 +113,7 @@ I also completed a launch-mass and **Titan-orbit rendezvous (TOR)** architecture
 
 ## Unified Opportunity Screening
 
-To evaluate alternatives to the team's earlier outbound trajectory and map out matching return windows, I developed a multi-stage Lambert and multi-body screening workflow. The outbound Earth–Jupiter–Titan study screened **55,831 primary departure–arrival date pairs** (plus 195 adaptive pairs), refining 718 candidates down to native GMAT verification. Paired return porkchop plots then scanned both direct and Jupiter-assisted returns from Titan after each outbound arrival date.
+To evaluate alternatives to the team's earlier outbound trajectory and map out matching return windows, I developed a multi-stage Lambert and multi-gravity-assist screening workflow. The outbound Earth–Jupiter–Titan survey screened **55,831 primary departure–arrival date pairs** (plus 195 adaptive pairs), refining 718 candidates down to native GMAT verification. A separate global low-C3 search evaluated **37.7 million** multi-gravity-assist grid combinations across Venus, Earth, and Jupiter flyby sequences, and paired return porkchop grids scanned **1.49 million** direct pairs per outbound baseline alongside **12,700+** Jupiter-assisted return roots.
 
 {% include engineering-figure.html id="unified-porkchops" %}
 
@@ -137,7 +137,7 @@ Two outbound Earth-to-Titan trajectories anchor our round-trip mission options f
 
 Compared with the team's earlier September 2042 arrival, **ER40 Case 103 (Earth–Jupiter–Titan)** lowers Titan's inertial interface speed from 5.396 to **4.942 km/s** (454 m/s, or 8.4% slower), cutting co-rotating specific kinetic energy by roughly 16% at the cost of 127 extra days of flight and zero deterministic onboard shaping delta-V.
 
-**Profile D v2 (Earth–Venus–Earth–Earth–Titan)** trades 4.81 extra years of outbound flight and about 30% higher entry specific kinetic energy to cut launch C3 from 90.919 to **19.683 km²/s² (78.4% lower)**, using only **0.022 m/s** of deterministic onboard shaping delta-V.
+**Profile D v2 (Earth–Venus–Earth–Earth–Titan)** trades 4.81 extra years of outbound flight and about 30% higher entry specific kinetic energy to cut launch C3 from 90.919 to **19.683 km²/s² (78.4% lower)**, using only **0.022 m/s** of deterministic onboard shaping delta-V. At the Huygens aim proxy, Option B also arrives in broad daylight with high direct-to-Earth elevation (+60.6° Sun, +66.1° Earth), whereas Option A arrives near darkness (−1.1° Sun, +3.9° Earth setting), though atmospheric deceleration and parachute drift (~300–500 km northwest) will shift the real landing location on both routes.
 
 {% include engineering-figure.html id="outbound-comparison" %}
 
@@ -176,7 +176,7 @@ In December 2026, I modeled and verified four continuous native GMAT R2026a Tita
 | Earth inertial entry speed | 15.406 km/s | 14.360 km/s |
 | Total round-trip duration | **16.22 years** | **17.99 years** |
 
-Across tighter `10⁻¹³` GMAT replays, all four return flights stayed inbound at Earth, with A2 holding its original commands within 4.1 m and B2 refitting within 0.06 m at the interface.
+Across tighter `10⁻¹³` GMAT replays, all four return flights stayed inbound at Earth, with A2 holding its original commands within 4.1 m and B2 refitting within 0.06 m at the interface. Preliminary 10 kN finite-burn departure checks add +60 m/s on A2 and +78 m/s on B2 compared with impulsive burns.
 
 ## Launch-Mass & Titan-Orbit Rendezvous Trade
 
@@ -184,8 +184,8 @@ To see whether either option could realistically fit on a single launch, I compl
 
 Leaving the Earth-return vehicle and propellant in Titan orbit instead of landing them on the surface dramatically lowers the required mass at Earth:
 
-- **Option B with aerocapture and orbit rendezvous (working candidate, conditional):** drops nominal Earth-injected wet mass from **25.03 t** (direct return) down to **8.63 t** at `C3 = 19.68 km²/s²` (4,027 kg dry/nonpropellant plus 4,604 kg propellant). It splits into a 4,857 kg aerocapture orbiter and a 2,624 kg lander (1,718 kg surface mass including a two-stage ascent vehicle).
-- **Option A + aerocapture TOR (ruled out for single launch):** requires **8.54 t** at `C3 = 90.92 km²/s²`, roughly 2.4× the 3.5 t high-energy reference, and adds roughly 1 km/s of orbital plane change (`1,450 m/s` stay-orbit budget vs. `579 m/s` on Option B).
+- **Option B with aerocapture and orbit rendezvous (working candidate, conditional):** drops nominal Earth-injected wet mass from **25.03 t** (direct return) down to **8.63 t** at `C3 = 19.68 km²/s²` (4,027 kg dry/nonpropellant plus 4,604 kg MMH/NTO-class propellant, including 20% dry mass growth). Adding +600 kg of discarded cruise hardware and +300 kg of extra capture thermal protection brings a conservative sensitivity case to **9.64 t**. Every ±100 kg on the Earth return core changes injected mass by ±638 kg — a **4.4× improvement** over direct return's +2,816 kg. It splits into a 4,857 kg aerocapture orbiter and a 2,624 kg lander (1,718 kg surface mass including a two-stage ascent vehicle).
+- **Option A with aerocapture and orbit rendezvous (ruled out for single launch):** requires **8.54 t** at `C3 = 90.92 km²/s²` — roughly **2.44×** NASA's Titan ISRU Sample Return benchmark (~3.5 t near C3 = 90 km²/s²; for context, Europa Clipper launched ~6.065 t near C3 = 41.7 km²/s²) — plus roughly 1 km/s of orbital plane change (`1,450 m/s` stay-orbit budget vs. `579 m/s` on Option B) and a +138 m/s Titan ascent plane-change penalty.
 
 {% include engineering-figure.html id="tor-injected-mass" %}
 
@@ -193,7 +193,7 @@ Leaving the Earth-return vehicle and propellant in Titan orbit instead of landin
 
 ### Aerocapture & Orbit-Maintenance Findings
 
-No single unguided ballistic entry angle works across 0.7× to 1.3× Titan atmospheric density uncertainty. With modest lift control (`L/D = 0.25`, 8 m shell), both missions retain usable entry corridors (**2.21°** shared width for Option B, **1.89°** for Option A). In Titan parking orbit, Saturn's gravity causes eccentricity drift and atmospheric drag decays an unmaintained circular orbit to 500 km in about 151 days, so active stationkeeping and periapsis-raise burns are carried directly inside the stay-orbit delta-V budget.
+No single unguided ballistic entry angle works across 0.7× to 1.3× Titan atmospheric density uncertainty. With modest lift control (`L/D = 0.25`, 8 m shell), both missions retain usable entry corridors (**2.21°** shared width for Option B, **1.89°** for Option A). Adaptive density-estimation control passed 26 of 26 test cases at ±2% estimation error (falling to 13 of 26 at ±5%), highlighting the need for closed-loop entry guidance. In Titan parking orbit, Saturn's gravity causes eccentricity drift and atmospheric drag decays an unmaintained circular orbit to 500 km in about 151 days, so active stationkeeping and periapsis-raise burns are carried directly inside the stay-orbit delta-V budget.
 
 {% include engineering-figure.html id="tor-corridor" %}
 
